@@ -1,0 +1,3471 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>MEGA-GUARD™ — 10 самых всратых капч</title>
+<style>
+  :root {
+    --bg: #0c1017;
+    --bg-elev: #151b26;
+    --bg-card: #1b2230;
+    --border: #2c3649;
+    --text: #e7edf6;
+    --muted: #8f9db5;
+    --accent: #38bdf8;
+    --accent-2: #a78bfa;
+    --ok: #22c55e;
+    --warn: #f59e0b;
+    --bad: #ef4444;
+    --mono: ui-monospace, SFMono-Regular, Menlo, Consolas, "Liberation Mono", monospace;
+    --sans: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  }
+
+  * { box-sizing: border-box; }
+
+  html, body {
+    margin: 0;
+    padding: 0;
+    background: radial-gradient(circle at 20% 0%, #162033 0%, var(--bg) 55%);
+    color: var(--text);
+    font-family: var(--sans);
+    min-height: 100vh;
+    line-height: 1.45;
+  }
+
+  button {
+    font-family: inherit;
+    cursor: pointer;
+  }
+
+  /* Top header */
+  .topbar {
+    position: sticky;
+    top: 0;
+    z-index: 30;
+    backdrop-filter: blur(10px);
+    background: rgba(12, 16, 23, 0.88);
+    border-bottom: 1px solid var(--border);
+    padding: 12px 20px;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 14px;
+    justify-content: space-between;
+  }
+
+  .brand {
+    display: flex;
+    align-items: center;
+    gap: 11px;
+  }
+
+  .brand-shield {
+    width: 38px;
+    height: 38px;
+    border-radius: 10px;
+    background: linear-gradient(135deg, #2563eb, #7c3aed);
+    display: grid;
+    place-items: center;
+    font-size: 20px;
+    box-shadow: 0 0 20px rgba(56, 189, 248, 0.25);
+    flex-shrink: 0;
+  }
+
+  .brand h1 {
+    margin: 0;
+    font-size: 15px;
+    letter-spacing: 0.02em;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+
+  .brand .ver {
+    font-family: var(--mono);
+    font-size: 11px;
+    padding: 2px 6px;
+    border-radius: 5px;
+    background: rgba(56, 189, 248, 0.14);
+    color: var(--accent);
+    border: 1px solid rgba(56, 189, 248, 0.3);
+  }
+
+  .brand .sub {
+    font-size: 12px;
+    color: var(--muted);
+  }
+
+  .top-controls {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    flex-wrap: wrap;
+  }
+
+  .progress-pill {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    background: var(--bg-elev);
+    border: 1px solid var(--border);
+    border-radius: 999px;
+    padding: 6px 12px;
+    font-size: 12px;
+  }
+
+  .progress-bar-wrap {
+    width: 110px;
+    height: 7px;
+    background: #0b0f17;
+    border-radius: 999px;
+    overflow: hidden;
+    border: 1px solid #253044;
+  }
+
+  .progress-bar-fill {
+    height: 100%;
+    width: 0%;
+    background: linear-gradient(90deg, var(--accent), var(--ok));
+    transition: width 0.35s ease;
+  }
+
+  .timer-chip {
+    font-family: var(--mono);
+    font-size: 12px;
+    color: var(--warn);
+    background: rgba(245, 158, 11, 0.1);
+    border: 1px solid rgba(245, 158, 11, 0.28);
+    padding: 5px 10px;
+    border-radius: 8px;
+  }
+
+  .btn-ghost {
+    background: var(--bg-elev);
+    color: var(--text);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 6px 11px;
+    font-size: 12px;
+    transition: background 0.15s, border-color 0.15s;
+  }
+  .btn-ghost:hover {
+    background: #222c3f;
+    border-color: #42516c;
+  }
+
+  .btn-primary {
+    background: linear-gradient(135deg, #2563eb, #0284c7);
+    color: #fff;
+    border: none;
+    border-radius: 8px;
+    padding: 9px 16px;
+    font-size: 13px;
+    font-weight: 600;
+    transition: transform 0.1s, filter 0.15s;
+  }
+  .btn-primary:hover { filter: brightness(1.1); }
+  .btn-primary:active { transform: translateY(1px); }
+  .btn-primary:disabled { opacity: 0.45; cursor: not-allowed; filter: none; }
+
+  .btn-unlock {
+    background: linear-gradient(135deg, #16a34a, #059669);
+    color: #fff;
+    border: none;
+    border-radius: 8px;
+    padding: 7px 13px;
+    font-size: 12px;
+    font-weight: 700;
+    box-shadow: 0 0 18px rgba(34, 197, 94, 0.35);
+    animation: pulseGlow 1.6s infinite;
+  }
+  @keyframes pulseGlow {
+    0%, 100% { box-shadow: 0 0 10px rgba(34, 197, 94, 0.3); }
+    50% { box-shadow: 0 0 22px rgba(34, 197, 94, 0.7); }
+  }
+
+  /* Layout */
+  .layout {
+    max-width: 1180px;
+    margin: 22px auto 40px;
+    padding: 0 18px;
+    display: grid;
+    grid-template-columns: 280px 1fr;
+    gap: 20px;
+    align-items: start;
+  }
+
+  @media (max-width: 880px) {
+    .topbar {
+      padding: 8px 12px;
+      gap: 8px;
+    }
+    .brand-shield { width: 32px; height: 32px; font-size: 17px; }
+    .brand h1 { font-size: 14px; }
+    .top-controls { gap: 6px; width: 100%; justify-content: space-between; }
+    .progress-pill { padding: 4px 9px; gap: 7px; font-size: 11.5px; }
+    .progress-bar-wrap { width: 72px; }
+    .timer-chip { font-size: 11.5px; padding: 4px 8px; }
+    .btn-ghost { padding: 5px 9px; font-size: 11.5px; }
+    .layout {
+      grid-template-columns: 1fr;
+      margin: 10px auto 28px;
+      padding: 0 10px;
+      gap: 10px;
+    }
+    .sidebar {
+      flex-direction: row;
+      overflow-x: auto;
+      -webkit-overflow-scrolling: touch;
+      padding: 7px;
+      gap: 6px;
+      scrollbar-width: thin;
+    }
+    .sidebar-title { display: none; }
+    .nav-item {
+      width: auto;
+      flex-shrink: 0;
+      padding: 6px 9px;
+      gap: 6px;
+      font-size: 12px;
+      white-space: nowrap;
+    }
+    .nav-num { width: 22px; height: 22px; font-size: 10.5px; }
+  }
+
+  @media (max-width: 540px) {
+    .brand .sub { display: none; }
+    .stage-head { padding: 12px 14px !important; }
+    .stage-body { padding: 14px 10px !important; min-height: 300px !important; }
+    .stage-foot { padding: 10px 14px !important; }
+    .recap-box { width: 154px; height: 46px; gap: 8px; padding: 0 9px; font-size: 13px; }
+    .recap-arena { height: 200px; }
+    input[type="text"], input[type="number"], textarea { font-size: 16px !important; }
+    .gos-stamp { font-size: 12px; right: 8px; bottom: 10px; }
+  }
+
+  /* Sidebar */
+  .sidebar {
+    background: var(--bg-elev);
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    padding: 12px;
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+  }
+
+  .sidebar-title {
+    font-size: 11px;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    color: var(--muted);
+    padding: 4px 8px 8px;
+    border-bottom: 1px solid var(--border);
+    margin-bottom: 4px;
+    display: flex;
+    justify-content: space-between;
+  }
+
+  .nav-item {
+    width: 100%;
+    text-align: left;
+    background: transparent;
+    border: 1px solid transparent;
+    border-radius: 9px;
+    padding: 9px 10px;
+    color: var(--text);
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-size: 13px;
+    transition: background 0.14s, border-color 0.14s;
+  }
+
+  .nav-item:hover {
+    background: rgba(255, 255, 255, 0.04);
+  }
+
+  .nav-item.active {
+    background: rgba(56, 189, 248, 0.12);
+    border-color: rgba(56, 189, 248, 0.4);
+  }
+
+  .nav-num {
+    width: 24px;
+    height: 24px;
+    border-radius: 7px;
+    background: #0f1520;
+    border: 1px solid var(--border);
+    display: grid;
+    place-items: center;
+    font-family: var(--mono);
+    font-size: 11px;
+    flex-shrink: 0;
+    color: var(--muted);
+  }
+
+  .nav-item.passed .nav-num {
+    background: rgba(34, 197, 94, 0.18);
+    border-color: rgba(34, 197, 94, 0.5);
+    color: var(--ok);
+  }
+
+  .nav-item.skipped .nav-num {
+    background: rgba(245, 158, 11, 0.18);
+    border-color: rgba(245, 158, 11, 0.5);
+    color: var(--warn);
+  }
+
+  .nav-meta {
+    min-width: 0;
+    flex: 1;
+  }
+
+  .nav-name {
+    font-weight: 600;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+
+  .nav-sub {
+    font-size: 11px;
+    color: var(--muted);
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+
+  /* Main stage */
+  .stage-card {
+    background: var(--bg-elev);
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    overflow: hidden;
+    box-shadow: 0 20px 50px rgba(0, 0, 0, 0.35);
+  }
+
+  .stage-head {
+    padding: 18px 22px 15px;
+    border-bottom: 1px solid var(--border);
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 14px;
+    flex-wrap: wrap;
+    background: rgba(255, 255, 255, 0.015);
+  }
+
+  .stage-badge {
+    font-family: var(--mono);
+    font-size: 11px;
+    color: var(--accent);
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    margin-bottom: 4px;
+  }
+
+  .stage-title {
+    margin: 0;
+    font-size: 20px;
+  }
+
+  .stage-desc {
+    margin: 5px 0 0;
+    font-size: 13px;
+    color: var(--muted);
+    max-width: 600px;
+  }
+
+  .stage-body {
+    padding: 24px 22px;
+    min-height: 390px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    position: relative;
+  }
+
+  .stage-foot {
+    padding: 13px 22px;
+    border-top: 1px solid var(--border);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 10px;
+    flex-wrap: wrap;
+    background: rgba(0, 0, 0, 0.16);
+  }
+
+  .passed-banner {
+    width: 100%;
+    max-width: 520px;
+    margin-bottom: 18px;
+    padding: 12px 15px;
+    border-radius: 10px;
+    background: rgba(34, 197, 94, 0.12);
+    border: 1px solid rgba(34, 197, 94, 0.4);
+    color: #bbf7d0;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    font-size: 13px;
+  }
+
+  .status-msg {
+    margin-top: 12px;
+    min-height: 22px;
+    font-size: 13px;
+    text-align: center;
+    padding: 6px 12px;
+    border-radius: 8px;
+    max-width: 540px;
+  }
+  .status-msg.err { background: rgba(239, 68, 68, 0.14); color: #fecaca; border: 1px solid rgba(239, 68, 68, 0.35); }
+  .status-msg.ok  { background: rgba(34, 197, 94, 0.14); color: #bbf7d0; border: 1px solid rgba(34, 197, 94, 0.35); }
+  .status-msg.info { background: rgba(56, 189, 248, 0.12); color: #bae6fd; border: 1px solid rgba(56, 189, 248, 0.3); }
+  .status-msg.warn { background: rgba(245, 158, 11, 0.14); color: #fde68a; border: 1px solid rgba(245, 158, 11, 0.35); }
+  .status-msg:empty { display: none; }
+
+  /* ==================== CAPTCHA #1: reCAPTCHA v∞ ==================== */
+  .recap-shell {
+    width: 100%;
+    max-width: 480px;
+    background: #f9f9f9;
+    color: #222;
+    border: 1px solid #d3d3d3;
+    border-radius: 6px;
+    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.35);
+    padding: 12px;
+  }
+  .recap-arena {
+    position: relative;
+    width: 100%;
+    height: 215px;
+    background: repeating-linear-gradient(45deg, #f5f5f5, #f5f5f5 10px, #f0f0f0 10px, #f0f0f0 20px);
+    border: 1px dashed #c8c8c8;
+    border-radius: 4px;
+    overflow: hidden;
+    user-select: none;
+    touch-action: none;
+  }
+  .recap-box {
+    position: absolute;
+    width: 186px;
+    height: 52px;
+    background: #fff;
+    border: 1px solid #c1c1c1;
+    border-radius: 4px;
+    box-shadow: 0 2px 6px rgba(0,0,0,0.12);
+    display: flex;
+    align-items: center;
+    gap: 11px;
+    padding: 0 12px;
+    cursor: pointer;
+    user-select: none;
+    transition: box-shadow 0.15s;
+  }
+  .recap-box:hover { box-shadow: 0 4px 12px rgba(0,0,0,0.2); }
+  .recap-check {
+    width: 24px;
+    height: 24px;
+    border: 2px solid #b5b5b5;
+    border-radius: 3px;
+    background: #fff;
+    display: grid;
+    place-items: center;
+    flex-shrink: 0;
+    font-size: 16px;
+    font-weight: 800;
+    color: #16a34a;
+  }
+  .recap-check.spinning {
+    border-color: #2563eb;
+    border-top-color: transparent;
+    border-radius: 50%;
+    animation: spin 0.7s linear infinite;
+  }
+  @keyframes spin { to { transform: rotate(360deg); } }
+  .recap-meta {
+    margin-top: 10px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-size: 11px;
+    color: #555;
+    gap: 10px;
+  }
+  .stamina-bar {
+    flex: 1;
+    height: 8px;
+    background: #e2e8f0;
+    border-radius: 99px;
+    overflow: hidden;
+  }
+  .stamina-fill {
+    height: 100%;
+    width: 100%;
+    background: linear-gradient(90deg, #ef4444, #f59e0b, #22c55e);
+    transition: width 0.15s;
+  }
+
+  /* ==================== CAPTCHA #2: Traffic Lights ==================== */
+  .grid-widget {
+    width: 100%;
+    max-width: 356px;
+    background: #fff;
+    color: #1f2937;
+    border-radius: 6px;
+    overflow: hidden;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.4);
+  }
+  .grid-header {
+    background: #4285f4;
+    color: #fff;
+    padding: 14px 16px;
+  }
+  .grid-header small { display: block; opacity: 0.9; font-size: 12px; }
+  .grid-header strong { display: block; font-size: 20px; line-height: 1.2; margin: 2px 0; }
+  .grid-board-wrap {
+    padding: 8px;
+    position: relative;
+  }
+  .grid-canvas-box {
+    position: relative;
+    width: 340px;
+    max-width: 100%;
+    aspect-ratio: 1 / 1;
+    margin: 0 auto;
+    user-select: none;
+  }
+  .grid-canvas-box canvas {
+    display: block;
+    width: 100%;
+    height: 100%;
+    transition: opacity 0.45s ease;
+  }
+  .grid-overlay {
+    position: absolute;
+    inset: 0;
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    grid-template-rows: repeat(4, 1fr);
+  }
+  .grid-cell {
+    border: 1.5px solid rgba(255,255,255,0.88);
+    background: transparent;
+    position: relative;
+    padding: 0;
+    transition: transform 0.12s, box-shadow 0.12s, background 0.15s;
+  }
+  .grid-cell:hover { background: rgba(66, 133, 244, 0.14); }
+  .grid-cell.selected {
+    transform: scale(0.88);
+    box-shadow: 0 0 0 3px #4285f4 inset;
+    background: rgba(66, 133, 244, 0.22);
+  }
+  .grid-cell.selected::after {
+    content: "✓";
+    position: absolute;
+    top: 3px;
+    left: 3px;
+    width: 20px;
+    height: 20px;
+    border-radius: 50%;
+    background: #4285f4;
+    color: #fff;
+    font-size: 12px;
+    font-weight: 800;
+    display: grid;
+    place-items: center;
+  }
+  .grid-cell.highlight-blame {
+    box-shadow: 0 0 0 3px #ef4444 inset !important;
+    animation: blinkRed 0.45s 4;
+  }
+  @keyframes blinkRed {
+    0%, 100% { background: rgba(239, 68, 68, 0.05); }
+    50% { background: rgba(239, 68, 68, 0.4); }
+  }
+  .grid-coord {
+    position: absolute;
+    bottom: 2px;
+    right: 4px;
+    font-family: var(--mono);
+    font-size: 9px;
+    color: rgba(255,255,255,0.85);
+    text-shadow: 0 1px 2px #000;
+    pointer-events: none;
+  }
+  .grid-footer {
+    padding: 10px 12px;
+    border-top: 1px solid #e5e7eb;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+  }
+  .loupe-wrap {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 11px;
+    color: #4b5563;
+  }
+  .loupe-canvas {
+    width: 46px;
+    height: 46px;
+    border-radius: 50%;
+    border: 2px solid #4285f4;
+    background: #111;
+    image-rendering: pixelated;
+  }
+  .swear-box {
+    margin: 0 12px 10px;
+    padding: 8px 10px;
+    background: #fef3c7;
+    border: 1px solid #f59e0b;
+    border-radius: 6px;
+    font-size: 12px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    color: #78350f;
+  }
+
+  /* ==================== CAPTCHA #3: Spring Puzzle ==================== */
+  .puzzle-shell {
+    width: 100%;
+    max-width: 420px;
+    background: #111827;
+    border: 1px solid #334155;
+    border-radius: 12px;
+    padding: 14px;
+  }
+  .puzzle-canvas {
+    width: 100%;
+    height: auto;
+    display: block;
+    border-radius: 8px;
+    border: 1px solid #293548;
+  }
+  .puzzle-telemetry {
+    margin: 10px 0;
+    display: flex;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 6px;
+    font-family: var(--mono);
+    font-size: 11px;
+    color: #93c5fd;
+    background: #0b1120;
+    padding: 7px 10px;
+    border-radius: 7px;
+    border: 1px solid #1e293b;
+  }
+  .slider-track {
+    position: relative;
+    height: 44px;
+    background: #0b1120;
+    border: 1px solid #334155;
+    border-radius: 9px;
+    user-select: none;
+    touch-action: none;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: #64748b;
+    font-size: 12px;
+  }
+  .slider-thumb {
+    position: absolute;
+    left: 2px;
+    top: 2px;
+    width: 52px;
+    height: 38px;
+    border-radius: 7px;
+    background: linear-gradient(135deg, #38bdf8, #2563eb);
+    color: #fff;
+    font-weight: 800;
+    display: grid;
+    place-items: center;
+    cursor: grab;
+    box-shadow: 0 3px 12px rgba(37, 99, 235, 0.45);
+  }
+  .slider-thumb:active { cursor: grabbing; }
+
+  /* ==================== CAPTCHA #4: Doctor Handwriting ==================== */
+  .doc-shell {
+    width: 100%;
+    max-width: 430px;
+    background: #f8fafc;
+    color: #0f172a;
+    border-radius: 10px;
+    padding: 16px;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.35);
+  }
+  .doc-canvas {
+    width: 100%;
+    height: auto;
+    display: block;
+    border: 2px solid #cbd5e1;
+    border-radius: 6px;
+    background: #fff;
+  }
+  .doc-tools {
+    display: flex;
+    gap: 8px;
+    margin: 10px 0;
+    flex-wrap: wrap;
+  }
+  .doc-btn {
+    background: #e2e8f0;
+    color: #1e293b;
+    border: 1px solid #cbd5e1;
+    border-radius: 6px;
+    padding: 6px 10px;
+    font-size: 12px;
+    font-weight: 600;
+  }
+  .doc-btn:hover { background: #cbd5e1; }
+  .doc-input-row {
+    display: flex;
+    gap: 8px;
+  }
+  .doc-input {
+    flex: 1;
+    padding: 9px 12px;
+    font-family: var(--mono);
+    font-size: 16px;
+    letter-spacing: 0.14em;
+    border: 2px solid #94a3b8;
+    border-radius: 6px;
+    outline: none;
+  }
+  .doc-input:focus { border-color: #2563eb; }
+  .doc-transcript {
+    margin-top: 10px;
+    background: #0f172a;
+    color: #4ade80;
+    font-family: var(--mono);
+    font-size: 11px;
+    padding: 8px 10px;
+    border-radius: 6px;
+    display: none;
+  }
+  .doc-ad {
+    margin-top: 10px;
+    background: linear-gradient(135deg, #f59e0b, #ef4444);
+    color: #fff;
+    padding: 12px;
+    border-radius: 8px;
+    text-align: center;
+    font-size: 13px;
+    display: none;
+  }
+
+  /* ==================== CAPTCHA #5: GosCaptcha Bureaucracy ==================== */
+  .gos-shell {
+    width: 100%;
+    max-width: 470px;
+    background: #ede9dd;
+    color: #1e2430;
+    border: 3px double #475569;
+    border-radius: 4px;
+    padding: 16px;
+    font-family: "Times New Roman", Georgia, serif;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.4);
+    position: relative;
+    overflow: hidden;
+  }
+  .gos-head {
+    text-align: center;
+    border-bottom: 2px solid #1e3a8a;
+    padding-bottom: 8px;
+    margin-bottom: 12px;
+  }
+  .gos-head h3 {
+    margin: 0;
+    font-size: 15px;
+    color: #1e3a8a;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+  }
+  .gos-led {
+    background: #090d0a;
+    color: #ff453a;
+    font-family: var(--mono);
+    padding: 12px;
+    border: 3px inset #525252;
+    border-radius: 4px;
+    text-align: center;
+    font-size: 17px;
+    font-weight: 700;
+    letter-spacing: 0.06em;
+    margin-bottom: 12px;
+    text-shadow: 0 0 8px rgba(255, 69, 58, 0.7);
+  }
+  .gos-led.go {
+    color: #4ade80;
+    text-shadow: 0 0 10px rgba(74, 222, 128, 0.8);
+  }
+  .gos-ticket {
+    background: #fff;
+    border: 1px dashed #333;
+    padding: 10px;
+    text-align: center;
+    width: 190px;
+    margin: 0 auto 12px;
+    font-family: var(--mono);
+  }
+  .gos-xerox {
+    background: #e5e5e5;
+    border: 1px solid #737373;
+    padding: 8px;
+    font-family: var(--mono);
+    font-size: 10px;
+    color: #333;
+    margin: 8px 0;
+    transform: rotate(-0.8deg);
+    filter: contrast(1.25);
+  }
+  .gos-sign-canvas {
+    background: #fff;
+    border: 1px solid #334155;
+    display: block;
+    width: 100%;
+    max-width: 340px;
+    height: 92px;
+    margin: 8px auto;
+    touch-action: none;
+    cursor: crosshair;
+  }
+  .pen-row {
+    display: flex;
+    justify-content: center;
+    gap: 8px;
+    margin-bottom: 8px;
+    font-family: var(--sans);
+  }
+  .pen-btn {
+    padding: 4px 10px;
+    border-radius: 6px;
+    border: 2px solid transparent;
+    background: #ddd6c5;
+    font-size: 12px;
+    font-weight: 600;
+  }
+  .pen-btn.active { border-color: #1e3a8a; background: #fff; }
+  .gos-stamp {
+    position: absolute;
+    right: 16px;
+    bottom: 18px;
+    border: 4px solid #b91c1c;
+    color: #b91c1c;
+    font-family: var(--sans);
+    font-weight: 900;
+    font-size: 14px;
+    padding: 6px 10px;
+    transform: rotate(-14deg) scale(1.4);
+    opacity: 0;
+    pointer-events: none;
+    transition: transform 0.25s cubic-bezier(.2,1.5,.4,1), opacity 0.2s;
+    text-align: center;
+    line-height: 1.1;
+  }
+  .gos-stamp.show {
+    opacity: 0.9;
+    transform: rotate(-14deg) scale(1);
+  }
+
+  /* ==================== CAPTCHA #6: Mediocre Circle ==================== */
+  .circle-shell {
+    width: 100%;
+    max-width: 420px;
+    text-align: center;
+  }
+  .circle-canvas {
+    background: #0d131f;
+    border: 2px solid #334155;
+    border-radius: 12px;
+    display: block;
+    margin: 0 auto;
+    width: 100%;
+    max-width: 340px;
+    height: auto;
+    touch-action: none;
+    cursor: crosshair;
+  }
+  .band-meter {
+    margin: 14px auto 6px;
+    max-width: 340px;
+    height: 18px;
+    border-radius: 999px;
+    position: relative;
+    overflow: hidden;
+    background: linear-gradient(90deg,
+      #ef4444 0%, #f59e0b 71.5%,
+      #22c55e 72%, #22c55e 81%,
+      #a855f7 81.5%, #6366f1 100%);
+    border: 1px solid #475569;
+  }
+  .band-needle {
+    position: absolute;
+    top: -2px;
+    bottom: -2px;
+    width: 4px;
+    background: #fff;
+    box-shadow: 0 0 8px #000;
+    left: 0%;
+    display: none;
+    transition: left 0.25s ease;
+  }
+  .band-labels {
+    max-width: 340px;
+    margin: 0 auto;
+    display: flex;
+    justify-content: space-between;
+    font-size: 11px;
+    color: var(--muted);
+  }
+
+  /* ==================== CAPTCHA #7: TCP/TLS Handshake ==================== */
+  .waf-shell {
+    width: 100%;
+    max-width: 510px;
+    background: #090d12;
+    border: 1px solid #1f3d2b;
+    border-radius: 10px;
+    padding: 16px;
+    font-family: var(--mono);
+    color: #d1fae5;
+    box-shadow: inset 0 0 30px rgba(16, 185, 129, 0.06);
+  }
+  .waf-log {
+    background: #05080b;
+    border: 1px solid #1a2e22;
+    border-radius: 6px;
+    padding: 10px;
+    font-size: 12px;
+    margin-bottom: 12px;
+    line-height: 1.55;
+  }
+  .waf-log .srv { color: #38bdf8; }
+  .waf-log .you { color: #4ade80; }
+  .waf-log .drop { color: #f87171; }
+  .waf-choices {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 8px;
+  }
+  @media (max-width: 520px) { .waf-choices { grid-template-columns: 1fr; } }
+  .waf-btn {
+    background: #0f1b16;
+    color: #a7f3d0;
+    border: 1px solid #24573e;
+    border-radius: 6px;
+    padding: 9px 10px;
+    font-family: var(--mono);
+    font-size: 12px;
+    text-align: left;
+  }
+  .waf-btn:hover { background: #163024; border-color: #34d399; }
+  .waf-input {
+    width: 100%;
+    background: #05080b;
+    color: #4ade80;
+    border: 1px solid #24573e;
+    border-radius: 6px;
+    padding: 9px 10px;
+    font-family: var(--mono);
+    font-size: 14px;
+    outline: none;
+  }
+  .entropy-bar {
+    height: 8px;
+    background: #111d18;
+    border-radius: 99px;
+    overflow: hidden;
+    margin: 8px 0 4px;
+  }
+  .entropy-fill {
+    height: 100%;
+    width: 0%;
+    background: linear-gradient(90deg, #ef4444, #f59e0b, #22c55e);
+    transition: width 0.12s;
+  }
+
+  /* ==================== CAPTCHA #8: GDPR Whack-a-Mole ==================== */
+  .gdpr-shell {
+    width: 100%;
+    max-width: 540px;
+    background: #ffffff;
+    color: #111827;
+    border-radius: 12px;
+    padding: 16px;
+    box-shadow: 0 12px 35px rgba(0,0,0,0.45);
+  }
+  .gdpr-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 8px;
+    margin: 12px 0;
+  }
+  @media (max-width: 540px) { .gdpr-grid { grid-template-columns: 1fr; } }
+  .gdpr-row {
+    border: 1px solid #e5e7eb;
+    border-radius: 8px;
+    padding: 8px 10px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    font-size: 12px;
+    background: #f9fafb;
+    transition: background 0.25s, border-color 0.25s;
+  }
+  .gdpr-row.revived {
+    background: #fef2f2;
+    border-color: #ef4444;
+  }
+  .toggle-pill {
+    width: 44px;
+    height: 24px;
+    border-radius: 999px;
+    border: none;
+    background: #d1d5db;
+    position: relative;
+    flex-shrink: 0;
+    transition: background 0.15s;
+  }
+  .toggle-pill.on { background: #16a34a; }
+  .toggle-pill::after {
+    content: "";
+    position: absolute;
+    top: 3px;
+    left: 3px;
+    width: 18px;
+    height: 18px;
+    border-radius: 50%;
+    background: #fff;
+    transition: transform 0.15s;
+    box-shadow: 0 1px 3px rgba(0,0,0,0.3);
+  }
+  .toggle-pill.on::after { transform: translateX(20px); }
+  .gdpr-actions {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 10px;
+    margin-top: 12px;
+  }
+  .gdpr-trap {
+    width: 100%;
+    padding: 12px;
+    border-radius: 9px;
+    border: none;
+    background: linear-gradient(135deg, #16a34a, #22c55e);
+    color: #fff;
+    font-weight: 800;
+    font-size: 14px;
+    box-shadow: 0 4px 16px rgba(22, 163, 74, 0.4);
+  }
+  .gdpr-real-reject {
+    background: transparent;
+    border: none;
+    color: #9ca3af;
+    font-size: 11px;
+    text-decoration: underline;
+    padding: 4px 8px;
+  }
+  .gdpr-real-reject.ready {
+    color: #2563eb;
+    font-weight: 700;
+    font-size: 13px;
+    background: #eff6ff;
+    border: 1px solid #93c5fd;
+    border-radius: 6px;
+    text-decoration: none;
+  }
+
+  /* ==================== CAPTCHA #9: Radian Pigeon ==================== */
+  .pigeon-shell {
+    width: 100%;
+    max-width: 460px;
+    background: #141a26;
+    border: 1px solid #2e3b52;
+    border-radius: 12px;
+    padding: 16px;
+    text-align: center;
+  }
+  .pigeon-pair {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 14px;
+    margin: 12px 0;
+  }
+  .pigeon-card {
+    background: #0d121b;
+    border: 1px solid #283449;
+    border-radius: 10px;
+    padding: 12px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    min-height: 168px;
+  }
+  .pigeon-card small {
+    color: var(--muted);
+    font-size: 11px;
+    margin-top: 6px;
+  }
+  .pigeon-rotator {
+    transition: transform 0.24s cubic-bezier(.22, 1.25, .4, 1);
+    display: grid;
+    place-items: center;
+  }
+  .rad-readout {
+    font-family: var(--mono);
+    font-size: 12px;
+    color: #fde68a;
+    background: #0c1018;
+    border: 1px solid #334155;
+    border-radius: 7px;
+    padding: 7px 10px;
+    margin-bottom: 12px;
+  }
+  .pigeon-btns {
+    display: flex;
+    justify-content: center;
+    gap: 10px;
+    flex-wrap: wrap;
+  }
+
+  /* ==================== CAPTCHA #10: Voight-Kampff ==================== */
+  .vk-shell {
+    width: 100%;
+    max-width: 520px;
+    background: #14110b;
+    border: 1px solid #6b4e1e;
+    border-radius: 10px;
+    padding: 18px;
+    color: #fde68a;
+    font-family: var(--mono);
+    box-shadow: inset 0 0 40px rgba(245, 158, 11, 0.08);
+  }
+  .vk-q {
+    font-family: var(--sans);
+    font-size: 15px;
+    color: #fef3c7;
+    margin: 8px 0 14px;
+    line-height: 1.5;
+  }
+  .vk-opts {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+  }
+  .vk-opt {
+    text-align: left;
+    background: #1f190f;
+    color: #fde68a;
+    border: 1px solid #78561e;
+    border-radius: 8px;
+    padding: 10px 12px;
+    font-family: var(--sans);
+    font-size: 13px;
+    transition: background 0.14s, border-color 0.14s;
+  }
+  .vk-opt:hover {
+    background: #2f2515;
+    border-color: #f59e0b;
+  }
+
+  /* ==================== Finale Modal ==================== */
+  .modal-backdrop {
+    position: fixed;
+    inset: 0;
+    background: rgba(5, 8, 14, 0.8);
+    backdrop-filter: blur(6px);
+    display: none;
+    align-items: center;
+    justify-content: center;
+    z-index: 100;
+    padding: 18px;
+  }
+  .modal-backdrop.open { display: flex; }
+  .modal-box {
+    width: 100%;
+    max-width: 520px;
+    background: var(--bg-elev);
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    padding: 24px;
+    box-shadow: 0 25px 70px rgba(0,0,0,0.6);
+    text-align: center;
+  }
+  .cert-pre {
+    text-align: left;
+    background: #090d14;
+    border: 1px solid #2a364c;
+    border-radius: 8px;
+    padding: 12px;
+    font-family: var(--mono);
+    font-size: 11px;
+    color: #86efac;
+    overflow-x: auto;
+    white-space: pre;
+    margin: 14px 0;
+  }
+</style>
+</head>
+<body>
+
+<header class="topbar">
+  <div class="brand">
+    <div class="brand-shield">🛡️</div>
+    <div>
+      <h1>MEGA-GUARD™ Anti-Human Gateway <span class="ver">v4.20-cursed</span></h1>
+      <div class="sub">Чтобы скачать <code>readme.txt</code> (14 байт), пройдите 10 базовых проверок безопасности</div>
+    </div>
+  </div>
+  <div class="top-controls">
+    <div class="progress-pill">
+      <span>Пройдено: <strong id="passCount">0</strong>/10</span>
+      <div class="progress-bar-wrap"><div class="progress-bar-fill" id="progressFill"></div></div>
+    </div>
+    <div class="timer-chip" id="sessionTimer" title="Время до сброса сессии (на самом деле не сбросит)">⏳ 04:59</div>
+    <button class="btn-ghost" id="soundToggle">🔊 Звук: ВКЛ</button>
+    <button class="btn-unlock" id="claimBtn" style="display:none">📥 Скачать readme.txt</button>
+  </div>
+</header>
+
+<main class="layout">
+  <aside class="sidebar">
+    <div class="sidebar-title">
+      <span>Уровни страданий</span>
+      <span id="failStat" style="font-family:var(--mono)">Ошибок: 0</span>
+    </div>
+    <div id="navList"></div>
+  </aside>
+
+  <section class="stage-card">
+    <div class="stage-head">
+      <div>
+        <div class="stage-badge" id="stageBadge">ПРОВЕРКА 1 ИЗ 10</div>
+        <h2 class="stage-title" id="stageTitle">...</h2>
+        <p class="stage-desc" id="stageDesc">...</p>
+      </div>
+      <div style="display:flex; gap:8px;">
+        <button class="btn-ghost" id="resetStageBtn" title="Перезапустить эту капчу">↻ Сбросить</button>
+        <button class="btn-ghost" id="skipStageBtn" title="Пропустить с позором">🏳️ Я бот (скип)</button>
+      </div>
+    </div>
+
+    <div class="stage-body" id="stageBody"></div>
+
+    <div class="stage-foot">
+      <button class="btn-ghost" id="prevBtn">← Предыдущая</button>
+      <span id="footHint" style="font-size:12px; color:var(--muted);">Выбирайте любую капчу в списке слева или идите по порядку</span>
+      <button class="btn-primary" id="nextBtn">Следующая →</button>
+    </div>
+  </section>
+</main>
+
+<div class="modal-backdrop" id="finaleModal">
+  <div class="modal-box" id="finaleContent"></div>
+</div>
+
+<script>
+(() => {
+  /* ==================== AUDIO SYNTH (ZERO EXTERNAL FILES) ==================== */
+  const SFX = {
+    enabled: true,
+    ctx: null,
+    ensure() {
+      if (!this.enabled) return null;
+      if (!this.ctx) {
+        const AC = window.AudioContext || window.webkitAudioContext;
+        if (AC) this.ctx = new AC();
+      }
+      if (this.ctx && this.ctx.state === 'suspended') this.ctx.resume().catch(() => {});
+      return this.ctx;
+    },
+    tone(freq, dur, type = 'sine', vol = 0.08, delay = 0) {
+      const ctx = this.ensure();
+      if (!ctx) return;
+      const now = ctx.currentTime + delay;
+      const osc = ctx.createOscillator();
+      const gain = ctx.createGain();
+      osc.type = type;
+      osc.frequency.setValueAtTime(freq, now);
+      gain.gain.setValueAtTime(vol, now);
+      gain.gain.exponentialRampToValueAtTime(0.0008, now + dur);
+      osc.connect(gain);
+      gain.connect(ctx.destination);
+      osc.start(now);
+      osc.stop(now + dur + 0.02);
+    },
+    click() { this.tone(540, 0.04, 'triangle', 0.05); },
+    pop()   { this.tone(720, 0.07, 'sine', 0.06); this.tone(960, 0.06, 'sine', 0.05, 0.05); },
+    fail()  { this.tone(175, 0.14, 'sawtooth', 0.07); this.tone(125, 0.22, 'sawtooth', 0.07, 0.11); },
+    pass()  { this.tone(523.25, 0.12, 'triangle', 0.08, 0); this.tone(659.25, 0.12, 'triangle', 0.08, 0.1); this.tone(783.99, 0.22, 'triangle', 0.09, 0.2); },
+    ding()  { this.tone(660, 0.18, 'sine', 0.09, 0); this.tone(523, 0.35, 'sine', 0.09, 0.16); },
+    stamp() { this.tone(95, 0.16, 'square', 0.11); this.tone(55, 0.14, 'triangle', 0.12, 0.04); },
+    modemBurst() {
+      const ctx = this.ensure();
+      if (!ctx) return () => {};
+      const nodes = [];
+      const dur = 2.6;
+      const buf = ctx.createBuffer(1, Math.floor(ctx.sampleRate * dur), ctx.sampleRate);
+      const data = buf.getChannelData(0);
+      for (let i = 0; i < data.length; i++) data[i] = (Math.random() * 2 - 1) * 0.18;
+      const noise = ctx.createBufferSource();
+      noise.buffer = buf;
+      const filt = ctx.createBiquadFilter();
+      filt.type = 'bandpass';
+      filt.frequency.value = 1400;
+      const ngain = ctx.createGain();
+      ngain.gain.value = 0.08;
+      noise.connect(filt); filt.connect(ngain); ngain.connect(ctx.destination);
+      noise.start();
+      nodes.push(noise);
+      const freqs = [1100, 1850, 920, 2100, 770, 1480, 2400, 620];
+      freqs.forEach((f, idx) => {
+        const osc = ctx.createOscillator();
+        const g = ctx.createGain();
+        osc.type = idx % 2 ? 'sawtooth' : 'square';
+        const t0 = ctx.currentTime + idx * 0.28;
+        osc.frequency.setValueAtTime(f, t0);
+        osc.frequency.linearRampToValueAtTime(f * (idx % 2 ? 0.72 : 1.35), t0 + 0.22);
+        g.gain.setValueAtTime(0.045, t0);
+        g.gain.exponentialRampToValueAtTime(0.001, t0 + 0.25);
+        osc.connect(g); g.connect(ctx.destination);
+        osc.start(t0); osc.stop(t0 + 0.26);
+        nodes.push(osc);
+      });
+      return () => nodes.forEach(n => { try { n.stop(); } catch (_) {} });
+    }
+  };
+
+  /* ==================== HELPERS ==================== */
+  function setupCanvas(canvas, w, h) {
+    const dpr = Math.min(window.devicePixelRatio || 1, 2);
+    canvas.width = Math.round(w * dpr);
+    canvas.height = Math.round(h * dpr);
+    const ctx = canvas.getContext('2d');
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    return ctx;
+  }
+
+  function escapeHtml(s) {
+    return String(s).replace(/[&<>"']/g, c => ({ '&':'&amp;', '<':'&lt;', '>':'&gt;', '"':'&quot;', "'":'&#39;' }[c]));
+  }
+
+  function setStatus(el, text, cls = 'info') {
+    el.className = 'status-msg ' + cls;
+    el.textContent = text;
+  }
+
+  /* ==================== APP STATE ==================== */
+  const state = {
+    current: 0,
+    statuses: Array(10).fill('pending'), // 'pending' | 'passed' | 'skipped'
+    notes: Array(10).fill(''),
+    fails: 0,
+    clicks: 0,
+    startedAt: Date.now(),
+    activeUnmount: null,
+    timerSec: 299
+  };
+
+  document.addEventListener('click', () => { state.clicks++; });
+
+  /* ==================== 10 CURSED CAPTCHAS ==================== */
+  const CAPTCHAS = [
+    /* ---------- 1. PARANOID CHECKBOX ---------- */
+    {
+      id: 'evasive',
+      title: 'reCAPTCHA v∞ — Чекбокс с ПТСР',
+      short: 'Убегающий чекбокс',
+      sub: 'Боится курсора и Selenium',
+      desc: 'Просто поставьте галочку «Я не робот». Двигайте курсор естественно: слишком быстро — бот, слишком прямо — Selenium, слишком настойчиво — у него паническая атака.',
+      mount(container, api) {
+        container.innerHTML = `
+          <div class="recap-shell">
+            <div class="recap-arena" id="rArena">
+              <div class="recap-box" id="rBox" style="left:16px; top:80px;">
+                <div class="recap-check" id="rCheck"></div>
+                <span id="rLabel" style="font-size:14px; font-weight:500;">Я не робот</span>
+              </div>
+            </div>
+            <div class="recap-meta">
+              <span>Выносливость чекбокса:</span>
+              <div class="stamina-bar"><div class="stamina-fill" id="rStam"></div></div>
+              <span id="rStamTxt" style="font-family:var(--mono); min-width:34px; text-align:right;">100%</span>
+            </div>
+          </div>
+          <div class="status-msg" id="rMsg"></div>
+        `;
+        const arena = container.querySelector('#rArena');
+        const box = container.querySelector('#rBox');
+        const check = container.querySelector('#rCheck');
+        const label = container.querySelector('#rLabel');
+        const stamFill = container.querySelector('#rStam');
+        const stamTxt = container.querySelector('#rStamTxt');
+        const msg = container.querySelector('#rMsg');
+
+        let bx = 18, by = 80;
+        let stamina = 100;
+        let lastDodge = 0;
+        let lastMouse = null;
+        let trail = [];
+        let stage = 0; // 0: chasing, 1: spinning, 2: confirm checkbox, 3: done
+        let spinTimer = null;
+
+        function place(x, y) {
+          const maxX = Math.max(8, arena.clientWidth - box.offsetWidth - 8);
+          const maxY = Math.max(8, arena.clientHeight - box.offsetHeight - 8);
+          bx = Math.max(8, Math.min(maxX, x));
+          by = Math.max(8, Math.min(maxY, y));
+          box.style.left = bx + 'px';
+          box.style.top = by + 'px';
+        }
+
+        function updateStamina(delta) {
+          stamina = Math.max(0, stamina - delta);
+          stamFill.style.width = stamina + '%';
+          stamTxt.textContent = Math.round(stamina) + '%';
+          if (stamina === 0 && stage === 0) {
+            label.textContent = 'Ладно, жми 🥵';
+            setStatus(msg, 'Чекбокс выдохся и сдался. Теперь кликайте!', 'info');
+          }
+        }
+
+        function dodgeFrom(mx, my, hard = false) {
+          const cx = bx + box.offsetWidth / 2;
+          const cy = by + box.offsetHeight / 2;
+          let dx = cx - mx;
+          let dy = cy - my;
+          const dist = Math.hypot(dx, dy) || 1;
+          dx /= dist; dy /= dist;
+          const jump = hard ? 125 : 88;
+          let nx = bx + dx * jump + (Math.random() - 0.5) * 44;
+          let ny = by + dy * jump + (Math.random() - 0.5) * 44;
+
+          const maxX = Math.max(8, arena.clientWidth - box.offsetWidth - 8);
+          const maxY = Math.max(8, arena.clientHeight - box.offsetHeight - 8);
+          // If pushed into corner, teleport to opposite quadrant
+          if ((nx <= 10 || nx >= maxX - 2) && (ny <= 10 || ny >= maxY - 2)) {
+            nx = cx < arena.clientWidth / 2 ? maxX - 18 : 18;
+            ny = cy < arena.clientHeight / 2 ? maxY - 14 : 14;
+            updateStamina(22);
+          } else {
+            updateStamina(hard ? 16 : 11);
+          }
+          place(nx, ny);
+        }
+
+        function onMove(e) {
+          if (stage !== 0 || stamina <= 0) return;
+          const rect = arena.getBoundingClientRect();
+          const mx = e.clientX - rect.left;
+          const my = e.clientY - rect.top;
+          const now = performance.now();
+
+          let fast = false;
+          if (lastMouse) {
+            const dt = Math.max(8, now - lastMouse.t);
+            const speed = Math.hypot(mx - lastMouse.x, my - lastMouse.y) / dt;
+            if (speed > 2.6) fast = true;
+          }
+          lastMouse = { x: mx, y: my, t: now };
+
+          trail.push({ x: mx, y: my });
+          if (trail.length > 14) trail.shift();
+          let straight = false;
+          if (trail.length >= 12) {
+            const p0 = trail[0], p1 = trail[trail.length - 1];
+            const len = Math.hypot(p1.x - p0.x, p1.y - p0.y);
+            if (len > 95) {
+              let maxDev = 0;
+              for (let i = 1; i < trail.length - 1; i++) {
+                const dev = Math.abs((p1.y - p0.y) * trail[i].x - (p1.x - p0.x) * trail[i].y + p1.x * p0.y - p1.y * p0.x) / len;
+                if (dev > maxDev) maxDev = dev;
+              }
+              if (maxDev < 1.35) straight = true;
+            }
+          }
+
+          const cx = bx + box.offsetWidth / 2;
+          const cy = by + box.offsetHeight / 2;
+          const d = Math.hypot(mx - cx, my - cy);
+
+          if (d < 92 && now - lastDodge > 150) {
+            lastDodge = now;
+            if (fast) {
+              setStatus(msg, '⚠️ Подозрительно резкий рывок! Так двигается только бот.', 'warn');
+              dodgeFrom(mx, my, true);
+            } else if (straight) {
+              setStatus(msg, '⚠️ Идеально прямая траектория! Обнаружен Selenium WebDriver!', 'err');
+              dodgeFrom(mx, my, true);
+            } else {
+              const lines = [
+                'Не подходи, я тебя не знаю!',
+                'Слишком уверенный курсор...',
+                'Эй, соблюдайте дистанцию!',
+                'Подождите, я ещё не готов к обязательствам!'
+              ];
+              setStatus(msg, lines[Math.floor(Math.random() * lines.length)], 'info');
+              dodgeFrom(mx, my, false);
+            }
+            SFX.click();
+          }
+        }
+
+        function onBoxClick(e) {
+          e.stopPropagation();
+          if (stage === 0) {
+            if (stamina > 0) {
+              // Touch/lucky click while still has stamina -> jump & drop stamina fast
+              const rect = arena.getBoundingClientRect();
+              dodgeFrom(e.clientX - rect.left, e.clientY - rect.top, true);
+              updateStamina(22);
+              SFX.fail();
+              api.fail();
+              setStatus(msg, 'Увернулся! Почти поймали — гоняйте его, пока не устанет.', 'warn');
+              return;
+            }
+            stage = 1;
+            check.classList.add('spinning');
+            label.textContent = 'Проверка ДНК...';
+            SFX.click();
+            spinTimer = setTimeout(() => {
+              stage = 2;
+              check.classList.remove('spinning');
+              check.textContent = '';
+              check.style.width = '18px';
+              check.style.height = '18px';
+              label.textContent = 'Точно не робот?';
+              setStatus(msg, 'Подождите. Подтвердите галочку ещё раз — на всякий случай.', 'warn');
+            }, 950);
+          } else if (stage === 2) {
+            stage = 3;
+            check.textContent = '✓';
+            check.style.borderColor = '#16a34a';
+            label.textContent = 'Ну допустим ✓';
+            setStatus(msg, 'Принято. Но поведенческий скоринг взял вас на карандаш.', 'ok');
+            api.pass('Чекбокс загнан в угол');
+          }
+        }
+
+        arena.addEventListener('mousemove', onMove);
+        arena.addEventListener('pointermove', onMove);
+        arena.addEventListener('pointerdown', onMove);
+        box.addEventListener('click', onBoxClick);
+
+        return () => {
+          arena.removeEventListener('mousemove', onMove);
+          arena.removeEventListener('pointermove', onMove);
+          arena.removeEventListener('pointerdown', onMove);
+          box.removeEventListener('click', onBoxClick);
+          clearTimeout(spinTimer);
+        };
+      }
+    },
+
+    /* ---------- 2. TRAFFIC LIGHT GASLIGHTING ---------- */
+    {
+      id: 'traffic',
+      title: 'Светофорная шизофрения (4×4)',
+      short: 'Пиксели светофора',
+      sub: 'Считается ли 2px козырька и столб?',
+      desc: 'Классика, доведённая до абсурда. Наведите курсор, чтобы рассмотреть спорные пиксели через лупу, и попробуйте угадать мнение нейросети.',
+      mount(container, api) {
+        container.innerHTML = `
+          <div class="grid-widget">
+            <div class="grid-header">
+              <small id="gPromptSmall">Выберите все квадраты, где есть</small>
+              <strong id="gPromptBig">светофоры</strong>
+              <small id="gPromptHint">Включая спорные 2 пикселя козырька (или нет)</small>
+            </div>
+            <div class="grid-board-wrap">
+              <div class="grid-canvas-box">
+                <canvas id="gCanvas"></canvas>
+                <div class="grid-overlay" id="gOverlay"></div>
+              </div>
+            </div>
+            <div class="swear-box" id="gSwear" style="display:none">
+              <input type="checkbox" id="gSwearChk">
+              <label for="gSwearChk"><strong>Я торжественно клянусь</strong>, что столб — не светофор, а тот красный пиксель в C1 — просто галлюцинация.</label>
+            </div>
+            <div class="grid-footer">
+              <div class="loupe-wrap">
+                <canvas class="loupe-canvas" id="gLoupe" width="46" height="46"></canvas>
+                <span>Лупа ×4<br><span id="gCellLabel">Наведите на плитку</span></span>
+              </div>
+              <button class="btn-primary" id="gVerify" style="background:#4285f4">ПРОВЕРИТЬ</button>
+            </div>
+          </div>
+          <div class="status-msg" id="gMsg"></div>
+        `;
+        const canvas = container.querySelector('#gCanvas');
+        const loupe = container.querySelector('#gLoupe');
+        const lctx = loupe.getContext('2d');
+        const overlay = container.querySelector('#gOverlay');
+        const verifyBtn = container.querySelector('#gVerify');
+        const msg = container.querySelector('#gMsg');
+        const swearBox = container.querySelector('#gSwear');
+        const swearChk = container.querySelector('#gSwearChk');
+        const cellLabel = container.querySelector('#gCellLabel');
+        const promptBig = container.querySelector('#gPromptBig');
+        const promptHint = container.querySelector('#gPromptHint');
+
+        const selected = new Set();
+        const cells = [];
+        let attempt = 0;
+        let round2 = false;
+        let fadeTimer = null;
+
+        const W = 340, H = 340;
+        const ctx = setupCanvas(canvas, W, H);
+
+        function drawStreet(variant = 0) {
+          // Sky
+          const sky = ctx.createLinearGradient(0, 0, 0, 210);
+          sky.addColorStop(0, variant ? '#64748b' : '#7dd3fc');
+          sky.addColorStop(1, variant ? '#cbd5e1' : '#e0f2fe');
+          ctx.fillStyle = sky;
+          ctx.fillRect(0, 0, W, 215);
+
+          // Clouds
+          ctx.fillStyle = 'rgba(255,255,255,0.75)';
+          ctx.beginPath(); ctx.arc(65, 52, 22, 0, Math.PI*2); ctx.arc(92, 46, 26, 0, Math.PI*2); ctx.arc(118, 55, 19, 0, Math.PI*2); ctx.fill();
+
+          // Buildings background
+          ctx.fillStyle = '#94a3b8'; ctx.fillRect(0, 115, 76, 100);
+          ctx.fillStyle = '#64748b'; ctx.fillRect(72, 132, 62, 83);
+          ctx.fillStyle = '#cbd5e1'; ctx.fillRect(238, 102, 102, 113);
+          // Windows
+          ctx.fillStyle = '#334155';
+          for (let wy = 126; wy < 205; wy += 18) {
+            for (let wx = 10; wx < 66; wx += 16) ctx.fillRect(wx, wy, 9, 11);
+            for (let wx = 250; wx < 330; wx += 18) ctx.fillRect(wx, wy - 10, 10, 12);
+          }
+
+          // Road & crosswalk
+          ctx.fillStyle = '#374151'; ctx.fillRect(0, 215, W, 125);
+          ctx.fillStyle = '#e5e7eb';
+          for (let x = 22; x < W; x += 48) ctx.fillRect(x, 265, 28, 12);
+
+          // Distant suspicious red dot in tile C1 (row 2, col 0 -> x:0..85, y:170..255)
+          ctx.fillStyle = '#1f2937'; ctx.fillRect(28, 212, 24, 14);
+          ctx.fillStyle = '#ef4444'; ctx.beginPath(); ctx.arc(33, 219, 3.2, 0, Math.PI*2); ctx.fill();
+          ctx.fillStyle = 'rgba(239,68,68,0.4)'; ctx.beginPath(); ctx.arc(33, 219, 7, 0, Math.PI*2); ctx.fill();
+
+          // Traffic light pole running through col 2 (x = 178..187, right next to tile boundary x=170!)
+          ctx.fillStyle = '#1f2937';
+          ctx.fillRect(178, 86, 9, 254); // pole in C3, D3, B3
+          ctx.fillRect(142, 92, 42, 8);  // crossbar arm
+
+          // Traffic light housing mostly in A2 (row 0, col 1: x=85..170, y=0..85) & B2 (row 1, col 1: y=85..170)
+          // Visor deliberately pokes 3.5 pixels into A3 (x=170..173.5, y=42..72)!!
+          const shiftX = variant ? 2 : 0;
+          ctx.fillStyle = '#111827';
+          ctx.fillRect(114 + shiftX, 24, 54, 124);
+          // Visor poking into col 2 (A3: x > 170)
+          ctx.fillStyle = '#0f172a';
+          ctx.fillRect(166 + shiftX, 34, 8, 14);
+          ctx.fillRect(166 + shiftX, 68, 8, 14);
+
+          // Lights: Red, Yellow, Green
+          const lights = [
+            { y: 48, col: '#ef4444', glow: 'rgba(239,68,68,0.55)' },
+            { y: 86, col: '#eab308', glow: 'rgba(234,179,8,0.45)' },
+            { y: 124, col: '#22c55e', glow: 'rgba(34,197,94,0.45)' }
+          ];
+          lights.forEach(l => {
+            ctx.fillStyle = l.glow;
+            ctx.beginPath(); ctx.arc(141 + shiftX, l.y, 17, 0, Math.PI*2); ctx.fill();
+            ctx.fillStyle = l.col;
+            ctx.beginPath(); ctx.arc(141 + shiftX, l.y, 11.5, 0, Math.PI*2); ctx.fill();
+          });
+
+          if (variant) {
+            // Extra cursed floating yellow blur in D1
+            ctx.fillStyle = 'rgba(250, 204, 21, 0.55)';
+            ctx.beginPath(); ctx.arc(286, 152, 9, 0, Math.PI*2); ctx.fill();
+          }
+        }
+
+        drawStreet(0);
+
+        const rows = ['A', 'B', 'C', 'D'];
+        for (let r = 0; r < 4; r++) {
+          for (let c = 0; c < 4; c++) {
+            const idx = r * 4 + c;
+            const code = rows[r] + (c + 1);
+            const btn = document.createElement('button');
+            btn.className = 'grid-cell';
+            btn.innerHTML = `<span class="grid-coord">${code}</span>`;
+            btn.addEventListener('click', () => {
+              SFX.click();
+              if (selected.has(idx)) {
+                selected.delete(idx);
+                btn.classList.remove('selected');
+              } else {
+                selected.add(idx);
+                btn.classList.add('selected');
+              }
+            });
+            const updateLoupe = e => {
+              const rect = canvas.getBoundingClientRect();
+              const x = ((e.clientX - rect.left) / rect.width) * canvas.width;
+              const y = ((e.clientY - rect.top) / rect.height) * canvas.height;
+              lctx.imageSmoothingEnabled = false;
+              lctx.clearRect(0, 0, 46, 46);
+              const sw = Math.round(14 * (canvas.width / 340));
+              lctx.drawImage(canvas, x - sw/2, y - sw/2, sw, sw, 0, 0, 46, 46);
+              // Crosshair
+              lctx.strokeStyle = 'rgba(239,68,68,0.8)';
+              lctx.beginPath(); lctx.moveTo(23, 0); lctx.moveTo(23, 0); lctx.lineTo(23, 46); lctx.moveTo(0, 23); lctx.lineTo(46, 23); lctx.stroke();
+              cellLabel.textContent = `Квадрат ${code}`;
+            };
+            btn.addEventListener('mousemove', updateLoupe);
+            btn.addEventListener('pointerdown', updateLoupe);
+            overlay.appendChild(btn);
+            cells.push(btn);
+          }
+        }
+
+        function blame(idx) {
+          cells.forEach(c => c.classList.remove('highlight-blame'));
+          if (idx >= 0) {
+            void cells[idx].offsetWidth;
+            cells[idx].classList.add('highlight-blame');
+          }
+        }
+
+        verifyBtn.addEventListener('click', () => {
+          if (selected.size === 0) {
+            SFX.fail(); api.fail();
+            setStatus(msg, 'Вы вообще ничего не выбрали! Светофор прямо перед вами!', 'err');
+            return;
+          }
+          attempt++;
+          // Core tiles: A2(1), B2(5); 3px visor: A3(2); pole: C3(10), D3(14); red dot: C1(8)
+          if (!round2) {
+            SFX.fail(); api.fail();
+            if (!selected.has(2)) {
+              blame(2);
+              setStatus(msg, '❌ Ошибка! В квадрате A3 торчит 3.5 пикселя козырька светофора! Смотрите в лупу!', 'err');
+            } else if (selected.has(10) || selected.has(14)) {
+              blame(selected.has(10) ? 10 : 14);
+              setStatus(msg, '❌ Ошибка! Это СТОЛБ, а не светофор! Нейросеть в ярости.', 'err');
+            } else if (!selected.has(8)) {
+              blame(8);
+              setStatus(msg, '❌ Почти! А красный пиксель в C1 — это далёкий светофор или стоп-сигнал? Мы сами не знаем, переделывайте!', 'err');
+            } else {
+              blame(8);
+              setStatus(msg, '❌ В C1 вообще-то стоп-сигнал Жигулей! Пересдавайте.', 'err');
+            }
+            if (attempt >= 1) {
+              // Slow-fade hell transition into round 2
+              round2 = true;
+              verifyBtn.disabled = true;
+              fadeTimer = setTimeout(() => {
+                canvas.style.opacity = '0.15';
+                fadeTimer = setTimeout(() => {
+                  selected.clear();
+                  cells.forEach(c => c.classList.remove('selected', 'highlight-blame'));
+                  drawStreet(1);
+                  canvas.style.opacity = '1';
+                  promptBig.textContent = 'концепцию светофора';
+                  promptHint.textContent = 'Картинка медленно обновилась, как вы любите';
+                  swearBox.style.display = 'flex';
+                  verifyBtn.disabled = false;
+                }, 650);
+              }, 1100);
+            }
+            return;
+          }
+
+          // Round 2: require at least A2 or B2 AND swear checkbox
+          if (!swearChk.checked) {
+            SFX.fail(); api.fail();
+            setStatus(msg, '❌ Недостаточно уверенности! Поставьте галочку клятвы про столб ниже.', 'warn');
+            return;
+          }
+          if (!selected.has(1) && !selected.has(5)) {
+            SFX.fail(); api.fail();
+            setStatus(msg, '❌ Ну хоть сам светофор-то (A2 / B2) выделите!', 'err');
+            return;
+          }
+          setStatus(msg, '✅ Условно принято. Индекс доверия нейросети: 51.2%.', 'ok');
+          api.pass('Спор о козырьке урегулирован');
+        });
+
+        return () => clearTimeout(fadeTimer);
+      }
+    },
+
+    /* ---------- 3. SPRING & WIND PUZZLE SLIDER ---------- */
+    {
+      id: 'spring-puzzle',
+      title: 'Пружинный пазл с ветром и люфтом',
+      short: 'Пазл на пружине',
+      sub: 'Закон Гука, порывы ветра и люфт рейки',
+      desc: 'Перетащите пазл в вырез. Нюанс: ползунок связан с пазлом разболтанной пружиной, в системе люфт 6px, а на улице порывистый ветер. Удержите деталь в зоне 0.65 сек.',
+      mount(container, api) {
+        container.innerHTML = `
+          <div class="puzzle-shell">
+            <canvas class="puzzle-canvas" id="pCanvas" width="390" height="195"></canvas>
+            <div class="puzzle-telemetry">
+              <span id="pOffset">Смещение: ---</span>
+              <span id="pWind">Ветер: 0.0 м/с</span>
+              <span id="pHold">Фиксация: 0%</span>
+            </div>
+            <div class="slider-track" id="pTrack">
+              <span>Тяните ползунок (гасите колебания!) →</span>
+              <div class="slider-thumb" id="pThumb">⇄</div>
+            </div>
+          </div>
+          <div class="status-msg" id="pMsg"></div>
+        `;
+        const canvas = container.querySelector('#pCanvas');
+        const track = container.querySelector('#pTrack');
+        const thumb = container.querySelector('#pThumb');
+        const offEl = container.querySelector('#pOffset');
+        const windEl = container.querySelector('#pWind');
+        const holdEl = container.querySelector('#pHold');
+        const msg = container.querySelector('#pMsg');
+
+        const W = 390, H = 195;
+        const ctx = setupCanvas(canvas, W, H);
+        const PIECE_SIZE = 44;
+        const targetX = 195 + Math.floor(Math.random() * 95);
+        const targetY = 66;
+
+        // Pre-render synthwave background onto offscreen canvas
+        const bgCanvas = document.createElement('canvas');
+        bgCanvas.width = W; bgCanvas.height = H;
+        const bctx = bgCanvas.getContext('2d');
+        const g = bctx.createLinearGradient(0, 0, 0, H);
+        g.addColorStop(0, '#1e1b4b'); g.addColorStop(0.55, '#7e22ce'); g.addColorStop(1, '#f97316');
+        bctx.fillStyle = g; bctx.fillRect(0, 0, W, H);
+        // Sun
+        bctx.fillStyle = '#fde047';
+        bctx.beginPath(); bctx.arc(280, 92, 36, 0, Math.PI*2); bctx.fill();
+        // Mountains
+        bctx.fillStyle = '#0f172a';
+        bctx.beginPath(); bctx.moveTo(0, 150); bctx.lineTo(68, 72); bctx.lineTo(132, 130); bctx.lineTo(205, 62); bctx.lineTo(295, 138); bctx.lineTo(355, 86); bctx.lineTo(W, 135); bctx.lineTo(W, H); bctx.lineTo(0, H); bctx.closePath(); bctx.fill();
+        // Grid lines
+        bctx.strokeStyle = 'rgba(56, 189, 248, 0.35)';
+        for (let y = 148; y < H; y += 12) { bctx.beginPath(); bctx.moveTo(0, y); bctx.lineTo(W, y); bctx.stroke(); }
+
+        let rawAnchor = 22;
+        let effAnchor = 22;
+        let pieceX = 22;
+        let vx = 0;
+        let holdTime = 0;
+        let solved = false;
+        let dragging = false;
+        let rafId = null;
+        let lastT = performance.now();
+        const windParticles = Array.from({ length: 14 }, () => ({
+          x: Math.random() * W, y: 12 + Math.random() * (H - 24), len: 18 + Math.random() * 26
+        }));
+
+        function drawJigsawPath(c, x, y, s) {
+          const r = 8;
+          c.beginPath();
+          c.moveTo(x, y);
+          c.lineTo(x + s*0.35, y);
+          c.arc(x + s*0.5, y, r, Math.PI, 0, false);
+          c.lineTo(x + s, y);
+          c.lineTo(x + s, y + s*0.35);
+          c.arc(x + s, y + s*0.5, r, -Math.PI/2, Math.PI/2, false);
+          c.lineTo(x + s, y + s);
+          c.lineTo(x, y + s);
+          c.closePath();
+        }
+
+        function setSliderFromClientX(clientX) {
+          const rect = track.getBoundingClientRect();
+          const maxLeft = rect.width - thumb.offsetWidth - 4;
+          const left = Math.max(2, Math.min(maxLeft, clientX - rect.left - thumb.offsetWidth / 2));
+          thumb.style.left = left + 'px';
+          const ratio = (left - 2) / Math.max(1, maxLeft - 2);
+          rawAnchor = 16 + ratio * (W - PIECE_SIZE - 34);
+        }
+
+        function onDown(e) {
+          if (solved) return;
+          dragging = true;
+          track.setPointerCapture(e.pointerId);
+          setSliderFromClientX(e.clientX);
+        }
+        function onMove(e) {
+          if (!dragging || solved) return;
+          setSliderFromClientX(e.clientX);
+        }
+        function onUp() { dragging = false; }
+
+        track.addEventListener('pointerdown', onDown);
+        track.addEventListener('pointermove', onMove);
+        track.addEventListener('pointerup', onUp);
+        track.addEventListener('pointercancel', onUp);
+
+        function loop(now) {
+          const dt = Math.min(0.045, (now - lastT) / 1000);
+          lastT = now;
+          const t = now / 1000;
+
+          // Mechanical backlash (deadzone = 5px)
+          const diffAnchor = rawAnchor - effAnchor;
+          if (Math.abs(diffAnchor) > 5) {
+            effAnchor = rawAnchor - Math.sign(diffAnchor) * 5;
+          }
+
+          // Wind gust force
+          const wind = Math.sin(t * 1.45) * 52 + Math.cos(t * 2.8) * 26;
+          if (!solved) {
+            const k = 16.5;
+            const c = 2.65;
+            const ax = k * (effAnchor - pieceX) - c * vx + wind;
+            vx += ax * dt;
+            pieceX += vx * dt;
+            if (pieceX < 8) { pieceX = 8; vx *= -0.5; }
+            if (pieceX > W - PIECE_SIZE - 10) { pieceX = W - PIECE_SIZE - 10; vx *= -0.5; }
+
+            const err = pieceX - targetX;
+            if (Math.abs(err) <= 6.5) {
+              holdTime += dt;
+              if (holdTime >= 0.65) {
+                solved = true;
+                pieceX = targetX;
+                vx = 0;
+                setStatus(msg, '✅ Пазл зафиксирован вопреки законам сопромата!', 'ok');
+                api.pass('Пружина и ветер укрощены');
+              }
+            } else {
+              holdTime = Math.max(0, holdTime - dt * 1.8);
+            }
+
+            offEl.textContent = `Смещение: ${err >= 0 ? '+' : ''}${err.toFixed(1)}px`;
+            windEl.textContent = `Ветер: ${(wind / 15).toFixed(1)} м/с ${wind >= 0 ? '→' : '←'}`;
+            holdEl.textContent = `Фиксация: ${Math.min(100, Math.round((holdTime / 0.65) * 100))}%`;
+          }
+
+          // Draw frame
+          ctx.drawImage(bgCanvas, 0, 0);
+
+          // Wind streaks
+          ctx.strokeStyle = 'rgba(255,255,255,0.22)';
+          ctx.lineWidth = 1.5;
+          windParticles.forEach(p => {
+            p.x += wind * dt * 2.6;
+            if (p.x > W + 30) p.x = -30;
+            if (p.x < -30) p.x = W + 30;
+            ctx.beginPath(); ctx.moveTo(p.x, p.y); ctx.lineTo(p.x + p.len, p.y); ctx.stroke();
+          });
+
+          // Draw elastic spring from effAnchor to pieceX
+          const sx1 = effAnchor + PIECE_SIZE / 2;
+          const sx2 = pieceX + PIECE_SIZE / 2;
+          const sy = targetY + PIECE_SIZE / 2;
+          ctx.strokeStyle = 'rgba(253, 224, 71, 0.75)';
+          ctx.lineWidth = 2;
+          ctx.beginPath();
+          ctx.moveTo(sx1, sy + 52);
+          ctx.lineTo(sx1, sy);
+          const coils = 7;
+          for (let i = 1; i <= coils; i++) {
+            const frac = i / coils;
+            const px = sx1 + (sx2 - sx1) * frac;
+            const py = sy + (i === coils ? 0 : (i % 2 ? -6 : 6));
+            ctx.lineTo(px, py);
+          }
+          ctx.stroke();
+
+          // Target cutout
+          ctx.save();
+          drawJigsawPath(ctx, targetX, targetY, PIECE_SIZE);
+          ctx.fillStyle = 'rgba(0, 0, 0, 0.58)';
+          ctx.fill();
+          ctx.strokeStyle = holdTime > 0 ? '#4ade80' : 'rgba(255,255,255,0.75)';
+          ctx.lineWidth = 2;
+          ctx.stroke();
+          ctx.restore();
+
+          // Hold ring
+          if (holdTime > 0 && !solved) {
+            ctx.strokeStyle = '#4ade80';
+            ctx.lineWidth = 4;
+            ctx.beginPath();
+            ctx.arc(targetX + PIECE_SIZE/2, targetY + PIECE_SIZE/2, 34, -Math.PI/2, -Math.PI/2 + Math.PI * 2 * (holdTime / 0.65));
+            ctx.stroke();
+          }
+
+          // Moving puzzle piece
+          ctx.save();
+          ctx.shadowColor = 'rgba(0,0,0,0.65)';
+          ctx.shadowBlur = 10;
+          drawJigsawPath(ctx, pieceX, targetY, PIECE_SIZE);
+          ctx.clip();
+          ctx.drawImage(bgCanvas, pieceX - targetX, 0);
+          ctx.restore();
+          ctx.save();
+          drawJigsawPath(ctx, pieceX, targetY, PIECE_SIZE);
+          ctx.strokeStyle = solved ? '#4ade80' : '#f8fafc';
+          ctx.lineWidth = 2;
+          ctx.stroke();
+          ctx.restore();
+
+          rafId = requestAnimationFrame(loop);
+        }
+
+        rafId = requestAnimationFrame(loop);
+
+        return () => {
+          cancelAnimationFrame(rafId);
+          track.removeEventListener('pointerdown', onDown);
+          track.removeEventListener('pointermove', onMove);
+          track.removeEventListener('pointerup', onUp);
+          track.removeEventListener('pointercancel', onUp);
+        };
+      }
+    },
+
+    /* ---------- 4. DOCTOR HANDWRITING + AUDIO NUMBERS STATION ---------- */
+    {
+      id: 'handwriting',
+      title: 'Почерк терапевта + Радио-капча',
+      short: 'Нечитаемый текст',
+      sub: 'Il1|O0, пятно от кофе и 56k-модем',
+      desc: 'Введите 6 символов с картинки (регистр, шрифт и фаза луны важны). Кнопка «Обновить» только ухудшает ситуацию. Есть аудио-капча и «выгодная» реклама.',
+      mount(container, api) {
+        const pool = ['lI1O0B', 'I1l0OB', 'O0lI18', '1lIO0B'];
+        const secret = pool[Math.floor(Math.random() * pool.length)];
+        let chaos = 0;
+        let attempts = 0;
+        let watchedAd = false;
+        let stopAudio = null;
+        let adInterval = null;
+
+        container.innerHTML = `
+          <div class="doc-shell">
+            <canvas class="doc-canvas" id="dCanvas" width="396" height="114"></canvas>
+            <div class="doc-tools">
+              <button class="doc-btn" id="dRefresh">🔄 Обновить (сделать хуже)</button>
+              <button class="doc-btn" id="dAudio">🔊 Аудио-капча</button>
+              <button class="doc-btn" id="dAd">📺 Реклама 3с за подсказку</button>
+            </div>
+            <div class="doc-input-row">
+              <input class="doc-input" id="dInput" maxlength="10" placeholder="Введите 6 символов..." autocomplete="off">
+              <button class="btn-primary" id="dCheck">OK</button>
+            </div>
+            <div class="doc-transcript" id="dTrans"></div>
+            <div class="doc-ad" id="dAdBox"></div>
+          </div>
+          <div class="status-msg" id="dMsg"></div>
+        `;
+
+        const canvas = container.querySelector('#dCanvas');
+        const ctx = setupCanvas(canvas, 396, 114);
+        const input = container.querySelector('#dInput');
+        const msg = container.querySelector('#dMsg');
+        const trans = container.querySelector('#dTrans');
+        const adBox = container.querySelector('#dAdBox');
+
+        function drawText(level) {
+          ctx.clearRect(0, 0, 396, 114);
+          ctx.fillStyle = level === 2 ? '#e5e7eb' : '#fafafa';
+          ctx.fillRect(0, 0, 396, 114);
+
+          // Background grid/noise
+          for (let i = 0; i < 45 + level * 35; i++) {
+            ctx.fillStyle = `rgba(${Math.random()*120},${Math.random()*120},${Math.random()*120},0.25)`;
+            ctx.fillRect(Math.random()*396, Math.random()*114, 3 + level*2, 2 + level);
+          }
+
+          // Draw characters with cursed overlapping fonts
+          const fonts = ['serif', 'sans-serif', 'Georgia', 'Comic Sans MS', 'monospace'];
+          for (let i = 0; i < secret.length; i++) {
+            ctx.save();
+            const x = 44 + i * 58 + (Math.random() - 0.5) * 10;
+            const y = 66 + (Math.random() - 0.5) * 20;
+            ctx.translate(x, y);
+            ctx.rotate((Math.random() - 0.5) * (0.55 + level * 0.2));
+            ctx.scale(0.85 + Math.random()*0.4, 0.9 + Math.random()*0.35);
+            const f = level === 3 ? 'Comic Sans MS' : fonts[i % fonts.length];
+            ctx.font = `bold ${42 + (i%2)*8}px "${f}"`;
+            ctx.fillStyle = `rgb(${20+i*12}, ${30+(i*25)%90}, ${40+i*18})`;
+            ctx.fillText(secret[i], -14, 14);
+            ctx.restore();
+          }
+
+          // Evil strikethrough bezier lines
+          for (let j = 0; j < 5 + level * 2; j++) {
+            ctx.strokeStyle = `rgba(15,23,42,${0.45 + level*0.1})`;
+            ctx.lineWidth = 1.6 + Math.random()*1.4;
+            ctx.beginPath();
+            ctx.moveTo(0, Math.random()*114);
+            ctx.bezierCurveTo(120, Math.random()*114, 260, Math.random()*114, 396, Math.random()*114);
+            ctx.stroke();
+          }
+
+          // Level 1+: Coffee stain
+          if (level >= 1) {
+            ctx.save();
+            ctx.strokeStyle = 'rgba(120, 53, 15, 0.42)';
+            ctx.lineWidth = 7;
+            ctx.beginPath(); ctx.arc(215, 58, 44, 0, Math.PI*2); ctx.stroke();
+            ctx.fillStyle = 'rgba(146, 64, 14, 0.12)';
+            ctx.fill();
+            ctx.restore();
+          }
+          // Level 2+: Fake JPEG blocks
+          if (level >= 2) {
+            for (let x = 0; x < 396; x += 12) {
+              for (let y = 0; y < 114; y += 12) {
+                if (Math.random() < 0.35) {
+                  ctx.fillStyle = 'rgba(0,0,0,0.08)';
+                  ctx.fillRect(x, y, 11, 11);
+                }
+              }
+            }
+          }
+          // Level 3: Giant watermark
+          if (level >= 3) {
+            ctx.save();
+            ctx.translate(198, 60);
+            ctx.rotate(-0.18);
+            ctx.font = 'bold 28px sans-serif';
+            ctx.fillStyle = 'rgba(220, 38, 38, 0.38)';
+            ctx.textAlign = 'center';
+            ctx.fillText('НЕ ПОДГЛЯДЫВАТЬ', 0, 8);
+            ctx.restore();
+          }
+        }
+        drawText(0);
+
+        container.querySelector('#dRefresh').addEventListener('click', () => {
+          SFX.click();
+          chaos = (chaos + 1) % 4;
+          drawText(chaos);
+          const labels = [
+            'Сбросили спецэффекты. Всё равно ничего не понятно.',
+            'Пролили кофе на капчу. Зато боты точно не пройдут!',
+            'Сжато до 12 шакалов из 10.',
+            'Переведено в Comic Sans + водяной знак. Удачи!'
+          ];
+          setStatus(msg, labels[chaos], 'warn');
+        });
+
+        container.querySelector('#dAudio').addEventListener('click', () => {
+          if (stopAudio) stopAudio();
+          stopAudio = SFX.modemBurst();
+          trans.style.display = 'block';
+          const descMap = {
+            'l': 'палка-строчная', 'I': 'палка-заглавная', '1': 'единица-или-палка',
+            'O': 'бублик', '0': 'дырка-от-бублика', 'B': 'бэ-как-восьмёрка', '8': 'бесконечность-стоя'
+          };
+          const spoken = secret.split('').map(c => descMap[c] || c).join(' ... [ПИСК 56K] ... ');
+          trans.textContent = `[УВБ-76 / ШИПЕНИЕ ЭФИРА]: ${spoken} ... [ЛАЙ СОБАКИ] ... [КОНЕЦ ПЕРЕДАЧИ]`;
+          setStatus(msg, 'Аудио-капча воспроизводится на частоте 4625 кГц.', 'info');
+        });
+
+        container.querySelector('#dAd').addEventListener('click', () => {
+          clearInterval(adInterval);
+          SFX.click();
+          let sec = 3;
+          adBox.style.display = 'block';
+          const renderAd = () => {
+            adBox.innerHTML = `<strong>⚡ CAPTCHA+ PRO MAX ⚡</strong><br>Читаемые буквы и отсутствие боли всего за 999₽/мес!<br><small>Подсказка появится через: <b>${sec}</b> сек...</small>`;
+          };
+          renderAd();
+          adInterval = setInterval(() => {
+            sec--;
+            if (sec > 0) {
+              renderAd();
+            } else {
+              clearInterval(adInterval);
+              watchedAd = true;
+              const legend = secret.split('').map(ch => {
+                const map = { 'l':'l (мал. L)', 'I':'I (бол. i)', '1':'1 (цифра)', 'O':'O (буква)', '0':'0 (ноль)', 'B':'B (буква)', '8':'8 (цифра)' };
+                return `<code>${map[ch] || ch}</code>`;
+              }).join(' · ');
+              adBox.style.background = '#1e293b';
+              adBox.innerHTML = `✅ Спасибо за просмотр рекламы!<br>Расшифровка: <strong style="color:#4ade80; font-size:15px; letter-spacing:2px;">${secret}</strong><br><small style="opacity:0.85">${legend}</small>`;
+            }
+          }, 1000);
+        });
+
+        function normalizeConfusables(s) {
+          return s.trim().replace(/[Il1|!]/g, '1').replace(/[O0o]/g, '0').replace(/[B8]/g, '8');
+        }
+
+        function verify() {
+          const val = input.value.trim();
+          if (!val) {
+            SFX.fail(); api.fail();
+            setStatus(msg, 'Поле пустое! Вы даже не попытались угадать!', 'err');
+            return;
+          }
+          attempts++;
+          const exact = val === secret;
+          const fuzzy = normalizeConfusables(val) === normalizeConfusables(secret);
+
+          if (exact && (watchedAd || attempts >= 2)) {
+            setStatus(msg, '✅ Глаз-алмаз! Принято.', 'ok');
+            api.pass('Рецепт расшифрован');
+            return;
+          }
+          if (exact && attempts === 1) {
+            SFX.fail(); api.fail();
+            setStatus(msg, '🤔 Слишком точно с первой попытки! Вы OCR? Введите ещё раз, чтобы мы поверили.', 'warn');
+            return;
+          }
+          if (fuzzy && attempts >= 2) {
+            setStatus(msg, `✅ Зачтено! На самом деле там было "${secret}", но даже мы их не различаем.`, 'ok');
+            api.pass('Схожие символы прощены');
+            return;
+          }
+          SFX.fail(); api.fail();
+          if (fuzzy) {
+            setStatus(msg, '❌ Почти! Вы перепутали маленькую l, большую I и единицу (мы, честно говоря, тоже). Попробуйте ещё раз или посмотрите рекламу!', 'err');
+          } else {
+            setStatus(msg, '❌ Неверно! Попробуйте «Аудио-капчу» или 3-секундную рекламу за расшифровку.', 'err');
+          }
+        }
+
+        container.querySelector('#dCheck').addEventListener('click', verify);
+        input.addEventListener('keydown', e => { if (e.key === 'Enter') verify(); });
+
+        return () => {
+          if (stopAudio) stopAudio();
+          clearInterval(adInterval);
+        };
+      }
+    },
+
+    /* ---------- 5. GOSCAPTCHA BUREAUCRACY QUEUE + BLUE PEN ---------- */
+    {
+      id: 'gosqueue',
+      title: 'ФГУП «РосКапчаНадзор» (Окно №4)',
+      short: 'Электронная очередь',
+      sub: 'Талончик, обед и строго синяя ручка',
+      desc: 'Возьмите талон, дождитесь очереди, не пропустите вызов в Окно №7, приложите ксерокопию User-Agent и подпишите ведомость строго по регламенту.',
+      mount(container, api) {
+        let timers = [];
+        let missCount = 0;
+        let step = 0; // 0: start, 1: waiting, 2: called, 3: window7, 4: done
+        let penColor = '#111111';
+        let strokeColors = new Set();
+        let inkDist = 0;
+        let xeroxAttached = false;
+
+        container.innerHTML = `
+          <div class="gos-shell">
+            <div class="gos-head">
+              <h3>ФГУП «РосКапчаНадзор»</h3>
+              <small>Терминал подтверждения биологического статуса гражданина</small>
+            </div>
+            <div class="gos-led" id="qLed">ТЕРМИНАЛ ГОТОВ К ВЫДАЧЕ ТАЛОНОВ</div>
+            <div id="qArea" style="text-align:center;"></div>
+            <div class="gos-stamp" id="qStamp">ЧЕЛОВЕК<br><span style="font-size:10px">(ПРЕДВАРИТЕЛЬНО)</span></div>
+          </div>
+          <div class="status-msg" id="qMsg"></div>
+        `;
+
+        const led = container.querySelector('#qLed');
+        const area = container.querySelector('#qArea');
+        const stamp = container.querySelector('#qStamp');
+        const msg = container.querySelector('#qMsg');
+
+        function clearTimers() { timers.forEach(t => clearTimeout(t)); timers = []; }
+        function later(fn, ms) { const id = setTimeout(fn, ms); timers.push(id); return id; }
+
+        function renderStart() {
+          step = 0;
+          led.className = 'gos-led';
+          led.textContent = 'ОКНО №4: Ж-038 | ОЖИДАНИЕ: ~5 СЕК';
+          area.innerHTML = `
+            <p style="font-size:13px; margin:6px 0 14px;">Для подтверждения, что вы не бот, получите талон и ожидайте вызова.</p>
+            <button class="btn-primary" id="qTake" style="background:#1e3a8a;">🎟️ Получить талон</button>
+          `;
+          area.querySelector('#qTake').addEventListener('click', startQueue);
+        }
+
+        function startQueue() {
+          clearTimers();
+          SFX.click();
+          step = 1;
+          const speed = missCount > 0 ? 0.72 : 1;
+          area.innerHTML = `
+            <div class="gos-ticket">
+              <div style="font-size:11px;">ВАШ ТАЛОН</div>
+              <div style="font-size:28px; font-weight:900;">Ж-042</div>
+              <div style="font-size:10px; color:#555;" id="qAhead">Перед вами: 3 чел.</div>
+            </div>
+            <div style="font-size:12px; color:#444;">Не отходите от монитора. Опоздавшие идут в конец очереди!</div>
+          `;
+          const ahead = area.querySelector('#qAhead');
+          led.textContent = 'ОКНО №4 → Ж-039';
+          later(() => { led.textContent = 'ОКНО №4 → Ж-040'; ahead.textContent = 'Перед вами: 2 чел.'; SFX.click(); }, 1100 * speed);
+          later(() => { led.textContent = 'ОКНО №4 → Ж-040 (ПОВТОРНО!)'; setStatus(msg, 'Гражданин Ж-040 уснул в коридоре...', 'info'); }, 2200 * speed);
+          later(() => { led.textContent = 'ОКНО №4 → Ж-041'; ahead.textContent = 'Перед вами: 1 чел.'; SFX.click(); }, 3200 * speed);
+          later(() => {
+            led.textContent = 'ОКНО №4 ЗАКРЫТО НА ОБЕД!';
+            setStatus(msg, '⚠️ Окно №4 ушло на технический перерыв! Вас переводят в Окно №7...', 'warn');
+            SFX.fail();
+          }, 4200 * speed);
+          later(() => {
+            step = 2;
+            SFX.ding();
+            led.className = 'gos-led go';
+            led.textContent = '🔔 ОКНО №7 → ТАЛОН Ж-042!';
+            setStatus(msg, 'БЫСТРЕЕ! У вас 3.2 секунды, пока окно не закрылось!', 'warn');
+            area.innerHTML = `
+              <button class="btn-primary" id="qRun" style="background:#16a34a; font-size:16px; padding:13px 22px; animation:pulseGlow 0.6s infinite;">
+                🏃 ПОДБЕЖАТЬ К ОКНУ №7!
+              </button>
+              <div style="margin-top:8px; height:6px; background:#ccc; border-radius:99px; overflow:hidden;">
+                <div id="qBar" style="height:100%; width:100%; background:#16a34a; transition:width 3.2s linear;"></div>
+              </div>
+            `;
+            requestAnimationFrame(() => {
+              const bar = area.querySelector('#qBar');
+              if (bar) bar.style.width = '0%';
+            });
+            area.querySelector('#qRun').addEventListener('click', () => {
+              clearTimers();
+              SFX.click();
+              renderWindow7();
+            });
+            later(() => {
+              if (step === 2) {
+                missCount++;
+                SFX.fail(); api.fail();
+                setStatus(msg, '❌ Вы пропустили очередь! Оператор ушёл пить чай. Берите новый талон!', 'err');
+                renderStart();
+              }
+            }, 3250);
+          }, 5400 * speed);
+        }
+
+        function renderWindow7() {
+          step = 3;
+          xeroxAttached = false;
+          penColor = '#111111';
+          strokeColors = new Set();
+          inkDist = 0;
+          led.className = 'gos-led go';
+          led.textContent = 'ОКНО №7: ПРИЁМ ДОКУМЕНТОВ (Ж-042)';
+          setStatus(msg, 'Успели! Приложите ксерокопию User-Agent и распишитесь.', 'info');
+          area.innerHTML = `
+            <div style="text-align:left; font-size:13px;">
+              <div style="margin-bottom:8px;">
+                <button class="doc-btn" id="qAttach">📎 Приложить ксерокопию User-Agent</button>
+                <div id="qXerox" class="gos-xerox" style="display:none;"></div>
+              </div>
+              <div style="font-size:12px; text-align:center; margin-bottom:4px;">Подпись заявителя (обязательно):</div>
+              <div class="pen-row">
+                <button class="pen-btn active" data-col="#111111">⚫ Чёрная</button>
+                <button class="pen-btn" data-col="#0044cc">🔵 Синяя</button>
+                <button class="pen-btn" data-col="#cc1111">🔴 Красная</button>
+                <button class="pen-btn" id="qClear">🧹 Стереть</button>
+              </div>
+              <canvas class="gos-sign-canvas" id="qCanvas"></canvas>
+              <div style="text-align:center; margin-top:10px;">
+                <button class="btn-primary" id="qSubmit" style="background:#1e3a8a;">Подать заявление</button>
+              </div>
+            </div>
+          `;
+          const xeroxEl = area.querySelector('#qXerox');
+          area.querySelector('#qAttach').addEventListener('click', () => {
+            SFX.click();
+            xeroxAttached = true;
+            xeroxEl.style.display = 'block';
+            xeroxEl.innerHTML = `<b>[КОПИЯ ВЕРНА]</b> ${escapeHtml(navigator.userAgent.slice(0, 115))}...`;
+          });
+
+          const sigCanvas = area.querySelector('#qCanvas');
+          const sctx = setupCanvas(sigCanvas, 340, 92);
+          let drawing = false, lx = 0, ly = 0;
+
+          function getPt(e) {
+            const r = sigCanvas.getBoundingClientRect();
+            return { x: (e.clientX - r.left) * (340 / r.width), y: (e.clientY - r.top) * (92 / r.height) };
+          }
+          sigCanvas.addEventListener('pointerdown', e => {
+            drawing = true;
+            sigCanvas.setPointerCapture(e.pointerId);
+            const p = getPt(e); lx = p.x; ly = p.y;
+            strokeColors.add(penColor);
+          });
+          sigCanvas.addEventListener('pointermove', e => {
+            if (!drawing) return;
+            const p = getPt(e);
+            sctx.strokeStyle = penColor;
+            sctx.lineWidth = 2.4;
+            sctx.lineCap = 'round';
+            sctx.beginPath(); sctx.moveTo(lx, ly); sctx.lineTo(p.x, p.y); sctx.stroke();
+            inkDist += Math.hypot(p.x - lx, p.y - ly);
+            lx = p.x; ly = p.y;
+          });
+          sigCanvas.addEventListener('pointerup', () => drawing = false);
+          sigCanvas.addEventListener('pointercancel', () => drawing = false);
+
+          const penBtns = area.querySelectorAll('.pen-btn[data-col]');
+          penBtns.forEach(b => b.addEventListener('click', () => {
+            penBtns.forEach(x => x.classList.remove('active'));
+            b.classList.add('active');
+            penColor = b.dataset.col;
+            SFX.click();
+          }));
+
+          function clearSig() {
+            sctx.clearRect(0, 0, 340, 92);
+            strokeColors.clear();
+            inkDist = 0;
+          }
+          area.querySelector('#qClear').addEventListener('click', () => { SFX.click(); clearSig(); });
+
+          area.querySelector('#qSubmit').addEventListener('click', () => {
+            if (!xeroxAttached) {
+              SFX.fail(); api.fail();
+              setStatus(msg, '❌ Где ксерокопия User-Agent?! Без справки не принимаем!', 'err');
+              return;
+            }
+            if (inkDist < 28) {
+              SFX.fail(); api.fail();
+              setStatus(msg, '❌ Это не подпись, а точка! Распишитесь по-человечески.', 'err');
+              return;
+            }
+            if (strokeColors.size !== 1 || !strokeColors.has('#0044cc')) {
+              SFX.fail(); api.fail();
+              clearSig();
+              setStatus(msg, '❌ ОТКАЗ ПО п. 4.2 РЕГЛАМЕНТА! Подпись должна быть выполнена СТРОГО СИНЕЙ ручкой! Бланк испорчен, переписывайте.', 'err');
+              return;
+            }
+            step = 4;
+            SFX.stamp();
+            stamp.classList.add('show');
+            setStatus(msg, '✅ Справка выдана! Приходите через 14 рабочих дней для продления.', 'ok');
+            api.pass('Окно №7 пройдено синей ручкой');
+          });
+        }
+
+        renderStart();
+        return () => clearTimers();
+      }
+    },
+
+    /* ---------- 6. MEDIOCRE CIRCLE (72%-81% HUMAN BAND) ---------- */
+    {
+      id: 'circle',
+      title: 'Калибровка криворукости (72%–81%)',
+      short: 'Средненький круг',
+      sub: '>81% — робот, <72% — кот на тачпаде',
+      desc: 'Нарисуйте замкнутый круг одним движением. Робот рисует слишком идеально (>81%), кот — слишком криво (<72%). Попадите ровно в человеческий коридор 72%–81%!',
+      mount(container, api) {
+        container.innerHTML = `
+          <div class="circle-shell">
+            <canvas class="circle-canvas" id="cCanvas" width="340" height="250"></canvas>
+            <div class="band-meter">
+              <div class="band-needle" id="cNeedle"></div>
+            </div>
+            <div class="band-labels">
+              <span>0% 🐈 Кот</span>
+              <span style="color:#4ade80; font-weight:700;">72–81% 🧑 Человек</span>
+              <span>🤖 100%</span>
+            </div>
+          </div>
+          <div class="status-msg" id="cMsg"></div>
+        `;
+        const canvas = container.querySelector('#cCanvas');
+        const ctx = setupCanvas(canvas, 340, 250);
+        const needle = container.querySelector('#cNeedle');
+        const msg = container.querySelector('#cMsg');
+
+        let drawing = false;
+        let pts = [];
+        let startTime = 0;
+
+        function drawBase() {
+          ctx.clearRect(0, 0, 340, 250);
+          ctx.strokeStyle = 'rgba(148,163,184,0.12)';
+          ctx.lineWidth = 1;
+          for (let x = 20; x < 340; x += 20) { ctx.beginPath(); ctx.moveTo(x, 0); ctx.lineTo(x, 250); ctx.stroke(); }
+          for (let y = 20; y < 250; y += 20) { ctx.beginPath(); ctx.moveTo(0, y); ctx.lineTo(340, y); ctx.stroke(); }
+          ctx.fillStyle = 'rgba(56,189,248,0.4)';
+          ctx.beginPath(); ctx.arc(170, 125, 3, 0, Math.PI*2); ctx.fill();
+        }
+        drawBase();
+
+        function getPt(e) {
+          const r = canvas.getBoundingClientRect();
+          return { x: (e.clientX - r.left) * (340 / r.width), y: (e.clientY - r.top) * (250 / r.height) };
+        }
+
+        canvas.addEventListener('pointerdown', e => {
+          drawing = true;
+          canvas.setPointerCapture(e.pointerId);
+          pts = [getPt(e)];
+          startTime = performance.now();
+          drawBase();
+        });
+
+        canvas.addEventListener('pointermove', e => {
+          if (!drawing) return;
+          const p = getPt(e);
+          const prev = pts[pts.length - 1];
+          if (Math.hypot(p.x - prev.x, p.y - prev.y) < 2) return;
+          pts.push(p);
+          ctx.strokeStyle = '#38bdf8';
+          ctx.lineWidth = 3;
+          ctx.lineCap = 'round';
+          ctx.beginPath(); ctx.moveTo(prev.x, prev.y); ctx.lineTo(p.x, p.y); ctx.stroke();
+        });
+
+        function finish() {
+          if (!drawing) return;
+          drawing = false;
+          const dur = performance.now() - startTime;
+          if (pts.length < 18) {
+            SFX.fail(); api.fail();
+            setStatus(msg, 'Слишком короткий штрих! Нарисуйте целый круг.', 'err');
+            return;
+          }
+          if (dur < 190) {
+            SFX.fail(); api.fail();
+            setStatus(msg, '⚠️ Нарисовано за ' + Math.round(dur) + 'мс — подозрение на макрос!', 'err');
+            return;
+          }
+          let cx = 0, cy = 0;
+          pts.forEach(p => { cx += p.x; cy += p.y; });
+          cx /= pts.length; cy /= pts.length;
+
+          const radii = pts.map(p => Math.hypot(p.x - cx, p.y - cy));
+          const meanR = radii.reduce((a, b) => a + b, 0) / radii.length;
+          if (meanR < 24) {
+            SFX.fail(); api.fail();
+            setStatus(msg, 'Слишком мелкий кружочек! Рисуйте размашистее.', 'err');
+            return;
+          }
+
+          // Angular coverage check
+          const angles = pts.map(p => Math.atan2(p.y - cy, p.x - cx)).sort((a, b) => a - b);
+          let maxGap = (angles[0] + Math.PI * 2) - angles[angles.length - 1];
+          for (let i = 1; i < angles.length; i++) maxGap = Math.max(maxGap, angles[i] - angles[i - 1]);
+          if (maxGap > 1.35) {
+            SFX.fail(); api.fail();
+            setStatus(msg, '❌ Контур не замкнут! Сквозь дырку может пролезть бот.', 'err');
+            return;
+          }
+
+          const endGap = Math.hypot(pts[0].x - pts[pts.length - 1].x, pts[0].y - pts[pts.length - 1].y) / meanR;
+          if (endGap > 0.9) {
+            SFX.fail(); api.fail();
+            setStatus(msg, '❌ Начало и конец не сошлись — получилась спираль Фибоначчи.', 'err');
+            return;
+          }
+
+          const variance = radii.reduce((s, r) => s + (r - meanR) ** 2, 0) / radii.length;
+          const cv = Math.sqrt(variance) / meanR;
+          const score = Math.max(0, Math.min(100, 100 - cv * 145));
+
+          // Draw fitted ideal dashed circle
+          ctx.save();
+          ctx.setLineDash([5, 5]);
+          ctx.strokeStyle = (score >= 72 && score <= 81) ? '#4ade80' : '#f59e0b';
+          ctx.lineWidth = 1.6;
+          ctx.beginPath(); ctx.arc(cx, cy, meanR, 0, Math.PI*2); ctx.stroke();
+          ctx.restore();
+
+          needle.style.display = 'block';
+          needle.style.left = `calc(${score.toFixed(1)}% - 2px)`;
+
+          if (score > 81) {
+            SFX.fail(); api.fail();
+            setStatus(msg, `🤖 Точность ${score.toFixed(1)}% — СЛИШКОМ РОВНО! Вы циркуль или SVG-скрипт? Рисуйте чуть кривее!`, 'err');
+          } else if (score < 72) {
+            SFX.fail(); api.fail();
+            setStatus(msg, `🐈 Точность ${score.toFixed(1)}% — СЛИШКОМ КРИВО! Это картошка, а не круг. Соберитесь!`, 'warn');
+          } else {
+            setStatus(msg, `✅ Точность ${score.toFixed(1)}% — ИДЕАЛЬНО ПОСРЕДСТВЕННО! Подлинная человеческая моторика.`, 'ok');
+            api.pass(`Круг точностью ${score.toFixed(1)}%`);
+          }
+        }
+
+        canvas.addEventListener('pointerup', finish);
+        canvas.addEventListener('pointercancel', finish);
+        return () => {};
+      }
+    },
+
+    /* ---------- 7. MANUAL TCP + TLS HANDSHAKE (WAF JA3 PANIC) ---------- */
+    {
+      id: 'tcp-waf',
+      title: 'Ручной TCP + TLS Handshake',
+      short: 'TCP + TLS вручную',
+      sub: 'WAF подозревает поддельный JA3',
+      desc: 'Наш WAF не доверяет вашему браузеру. Проведите 3-way handshake, сгенерируйте CSPRNG ClientRandom с энтропией Шеннона ≥ 3.5 и переживите дроп на ТСПУ.',
+      mount(container, api) {
+        let phase = 1;
+        let rafId = null;
+        let dropStart = 0;
+        let waitingRetransmit = false;
+
+        container.innerHTML = `
+          <div class="waf-shell">
+            <div style="display:flex; justify-content:space-between; font-size:11px; color:#6ee7b7; margin-bottom:8px;">
+              <span>CLOUDSHIELD WAF // JA3_MISMATCH</span>
+              <span id="wStep">ЭТАП 1 / 3</span>
+            </div>
+            <div class="waf-log" id="wLog"></div>
+            <div id="wStage"></div>
+          </div>
+          <div class="status-msg" id="wMsg"></div>
+        `;
+        const logEl = container.querySelector('#wLog');
+        const stageEl = container.querySelector('#wStage');
+        const stepEl = container.querySelector('#wStep');
+        const msg = container.querySelector('#wMsg');
+
+        function addLog(cls, line) {
+          const div = document.createElement('div');
+          div.className = cls;
+          div.textContent = line;
+          logEl.appendChild(div);
+          logEl.scrollTop = logEl.scrollHeight;
+        }
+
+        function shannonEntropy(str) {
+          if (!str.length) return 0;
+          const freq = {};
+          for (const ch of str) freq[ch] = (freq[ch] || 0) + 1;
+          let h = 0;
+          for (const k in freq) { const p = freq[k] / str.length; h -= p * Math.log2(p); }
+          return h;
+        }
+
+        function hasLazyPattern(s) {
+          const low = s.toLowerCase();
+          const bad = ['qwer','wert','erty','rtyu','asdf','sdfg','dfgh','fghj','zxcv','xcvb','1234','2345','3456','abcd','йцук','фыва','ячсм'];
+          if (bad.some(b => low.includes(b))) return 'обнаружен ряд клавиатуры (qwerty/asdf/1234)';
+          if (/(.)\1\1/.test(s)) return '3 одинаковых символа подряд';
+          return null;
+        }
+
+        function renderPhase1() {
+          phase = 1;
+          stepEl.textContent = 'ЭТАП 1 / 3 (L4 TCP)';
+          logEl.innerHTML = '';
+          addLog('you', '[YOU → SRV] SYN (seq=1000, win=65535)');
+          addLog('srv', '[SRV → YOU] SYN-ACK (seq=4190, ack=1001)');
+          const opts = [
+            { txt: 'ACK (seq=1001, ack=4191)', ok: true },
+            { txt: 'ACK (seq=1001, ack=4190)', err: 'Off-by-one! Забыли +1 за флаг SYN. Сервер прислал RST.' },
+            { txt: 'SYN-ACK-ACK (seq=4191, ack=1002)', err: 'Вы только что изобрели новый RFC. Дропнуто фаерволом.' },
+            { txt: 'GET /readme.txt HTTP/1.1', err: 'Рано! Вы даже L4-сессию не установили.' }
+          ].sort(() => Math.random() - 0.5);
+
+          stageEl.innerHTML = `<div style="font-size:12px; margin-bottom:8px;">Выберите корректный ответный пакет:</div><div class="waf-choices" id="wBtns"></div>`;
+          const wrap = stageEl.querySelector('#wBtns');
+          opts.forEach(o => {
+            const b = document.createElement('button');
+            b.className = 'waf-btn';
+            b.textContent = o.txt;
+            b.addEventListener('click', () => {
+              if (o.ok) {
+                SFX.click();
+                addLog('you', '[YOU → SRV] ACK (seq=1001, ack=4191) — ESTABLISHED');
+                setStatus(msg, 'TCP установлен! Переходим к TLS ClientRandom.', 'info');
+                renderPhase2();
+              } else {
+                SFX.fail(); api.fail();
+                addLog('drop', '[SRV → YOU] RST — ' + o.err);
+                setStatus(msg, '❌ ' + o.err, 'err');
+              }
+            });
+            wrap.appendChild(b);
+          });
+        }
+
+        function renderPhase2() {
+          phase = 2;
+          stepEl.textContent = 'ЭТАП 2 / 3 (CSPRNG)';
+          stageEl.innerHTML = `
+            <div style="font-size:12px; margin-bottom:6px;">Настучите <code>ClientRandom</code> (≥16 символов, энтропия Шеннона ≥ 3.5 бит/симв, без <code>asdf/1234</code>):</div>
+            <input class="waf-input" id="wRand" placeholder="Бейте по разным клавишам с душой..." autocomplete="off">
+            <div class="entropy-bar"><div class="entropy-fill" id="wEntFill"></div></div>
+            <div style="display:flex; justify-content:space-between; font-size:11px; color:#94a3b8; margin-bottom:10px;">
+              <span id="wEntTxt">Энтропия: 0.00 бит/симв | Длина: 0/16</span>
+              <span id="wPatTxt"></span>
+            </div>
+            <button class="btn-primary" id="wSendHello" style="background:#059669;">Отправить ClientHello →</button>
+          `;
+          const inp = stageEl.querySelector('#wRand');
+          const fill = stageEl.querySelector('#wEntFill');
+          const entTxt = stageEl.querySelector('#wEntTxt');
+          const patTxt = stageEl.querySelector('#wPatTxt');
+
+          inp.addEventListener('input', () => {
+            const v = inp.value;
+            const h = shannonEntropy(v);
+            const pat = hasLazyPattern(v);
+            entTxt.textContent = `Энтропия: ${h.toFixed(2)} бит/симв | Длина: ${v.length}/16`;
+            patTxt.textContent = pat ? `⚠️ ${pat}` : (v.length >= 16 && h >= 3.5 ? '✓ Норм CSPRNG' : '');
+            patTxt.style.color = pat ? '#f87171' : '#4ade80';
+            fill.style.width = Math.min(100, (h / 4.2) * 100) + '%';
+          });
+
+          function submitRand() {
+            const v = inp.value;
+            const h = shannonEntropy(v);
+            const pat = hasLazyPattern(v);
+            if (v.length < 16) {
+              SFX.fail(); api.fail();
+              setStatus(msg, '❌ Слишком коротко! Нужно минимум 16 символов.', 'err'); return;
+            }
+            if (pat) {
+              SFX.fail(); api.fail();
+              setStatus(msg, `❌ Плохой рандом (${pat})! Выглядит как сонный админ, а не /dev/urandom.`, 'err'); return;
+            }
+            if (h < 3.5) {
+              SFX.fail(); api.fail();
+              setStatus(msg, `❌ Энтропия ${h.toFixed(2)} < 3.50 бит/симв. Используйте больше разных символов!`, 'err'); return;
+            }
+            SFX.click();
+            addLog('you', `[YOU → SRV] TLS 1.3 ClientHello (H=${h.toFixed(2)} bits/ch)`);
+            addLog('drop', '[MIDDLEBOX] ⚠️ Пакет дропнут на 16 КБ (подозрительный SNI / ТСПУ)');
+            setStatus(msg, 'ClientHello потерян! Выполните ручной Retransmit.', 'warn');
+            renderPhase3();
+          }
+          stageEl.querySelector('#wSendHello').addEventListener('click', submitRand);
+          inp.addEventListener('keydown', e => { if (e.key === 'Enter') submitRand(); });
+          inp.focus();
+        }
+
+        function renderPhase3() {
+          phase = 3;
+          stepEl.textContent = 'ЭТАП 3 / 3 (BACKOFF)';
+          stageEl.innerHTML = `
+            <div style="font-size:12px; margin-bottom:10px;">
+              Запустите таймер и нажмите <b>RETRANSMIT</b> строго в окне бэкоффа <b>1.50с – 2.50с</b>.<br>
+              <span style="color:#fbbf24;">(После 1.10с ТСПУ глушит отображение миллисекунд — считайте в уме!)</span>
+            </div>
+            <div id="wClock" style="font-size:26px; text-align:center; padding:8px; background:#05080b; border:1px solid #1f3d2b; border-radius:6px; margin-bottom:10px;">0.000 s</div>
+            <div style="display:flex; gap:10px; justify-content:center;">
+              <button class="btn-primary" id="wArm" style="background:#0284c7;">▶ Запустить таймер</button>
+              <button class="btn-primary" id="wRetx" style="background:#d97706;" disabled>⚡ RETRANSMIT</button>
+            </div>
+          `;
+          const clock = stageEl.querySelector('#wClock');
+          const armBtn = stageEl.querySelector('#wArm');
+          const retxBtn = stageEl.querySelector('#wRetx');
+
+          function tick() {
+            if (!waitingRetransmit) return;
+            const elapsed = (performance.now() - dropStart) / 1000;
+            if (elapsed < 1.1) {
+              clock.textContent = elapsed.toFixed(3) + ' s';
+              clock.style.color = '#4ade80';
+            } else {
+              clock.textContent = '?.??? s  [DPI_MASKED]';
+              clock.style.color = '#fbbf24';
+            }
+            if (elapsed > 5.0) {
+              waitingRetransmit = false;
+              retxBtn.disabled = true;
+              armBtn.disabled = false;
+              clock.textContent = '5.000 s (TIMEOUT)';
+              clock.style.color = '#f87171';
+              SFX.fail(); api.fail();
+              setStatus(msg, '❌ Таймаут соединения (5.0с). Запустите заново.', 'err');
+              return;
+            }
+            rafId = requestAnimationFrame(tick);
+          }
+
+          armBtn.addEventListener('click', () => {
+            SFX.click();
+            dropStart = performance.now();
+            waitingRetransmit = true;
+            armBtn.disabled = true;
+            retxBtn.disabled = false;
+            setStatus(msg, 'Считайте: раз... два... Жмите между 1.50с и 2.50с!', 'info');
+            rafId = requestAnimationFrame(tick);
+          });
+
+          retxBtn.addEventListener('click', () => {
+            if (!waitingRetransmit) return;
+            waitingRetransmit = false;
+            cancelAnimationFrame(rafId);
+            const elapsed = (performance.now() - dropStart) / 1000;
+            clock.textContent = elapsed.toFixed(3) + ' s';
+            retxBtn.disabled = true;
+            if (elapsed >= 1.5 && elapsed <= 2.5) {
+              clock.style.color = '#4ade80';
+              addLog('you', `[YOU → SRV] Retransmit @ ${elapsed.toFixed(3)}s — TLS_AES_256_GCM_SHA384 OK`);
+              setStatus(msg, `✅ Попадание: ${elapsed.toFixed(3)}с! Вердикт: либо человек, либо очень упрямый curl.`, 'ok');
+              api.pass(`TLS пройден (${elapsed.toFixed(2)}с)`);
+            } else {
+              clock.style.color = '#f87171';
+              armBtn.disabled = false;
+              SFX.fail(); api.fail();
+              const why = elapsed < 1.5 ? 'слишком рано — вас забанил rate-limiter!' : 'слишком поздно — сессия протухла!';
+              addLog('drop', `[FAIL] Retransmit @ ${elapsed.toFixed(3)}s (${why})`);
+              setStatus(msg, `❌ ${elapsed.toFixed(3)}с — ${why} Цель: 1.50с – 2.50с.`, 'err');
+            }
+          });
+        }
+
+        renderPhase1();
+        return () => cancelAnimationFrame(rafId);
+      }
+    },
+
+    /* ---------- 8. GDPR LEGITIMATE INTEREST WHACK-A-MOLE ---------- */
+    {
+      id: 'gdpr',
+      title: 'Куки-вак-а-мол (Законный интерес)',
+      short: 'Отключи 12 партнёров',
+      sub: 'Они включаются обратно, пока вы кликаете',
+      desc: 'Чтобы доказать, что вы человек, отклоните ВСЕХ 12 рекламных партнёров и нажмите крошечную серую ссылку отказа внизу. Партнёры очень настойчивые.',
+      mount(container, api) {
+        const vendors = [
+          'ООО «Телеметрия-Сбыт»', 'PixelVampire Ads GmbH',
+          'ТаргетНадзор Digital', 'AI-Парсер Души LLC',
+          'ShadowFingerprint.io', 'Кликбейт-Холдинг',
+          'DataBroker & Sons', 'CookieResurrector™',
+          'Бро-Аналитика (тест)', 'Retargeting-3000',
+          'ООО «Законный Интерес»', 'Парень с Wireshark'
+        ];
+        const enabled = Array(vendors.length).fill(true);
+        let intervalId = null;
+        let graceUntil = 0;
+        let solved = false;
+
+        container.innerHTML = `
+          <div class="gdpr-shell">
+            <div style="display:flex; justify-content:space-between; align-items:center; gap:8px;">
+              <strong style="font-size:15px;">🍪 Мы ценим вашу приватность (нет)</strong>
+              <span id="gdprLeft" style="font-family:var(--mono); font-size:12px; color:#dc2626; font-weight:700;">Включено: 12/12</span>
+            </div>
+            <div style="font-size:12px; color:#4b5563; margin-top:3px;">Отключите всех партнёров с «законным интересом» одновременно:</div>
+            <div class="gdpr-grid" id="gdprGrid"></div>
+            <div class="gdpr-actions">
+              <button class="gdpr-trap" id="gdprTrap">✅ ПРИНЯТЬ ВСЁ И ПРОДАТЬ ДУШУ (Рекомендуем!)</button>
+              <button class="gdpr-real-reject" id="gdprReject">подтвердить отказ (осталось: 12)</button>
+            </div>
+          </div>
+          <div class="status-msg" id="gdprMsg"></div>
+        `;
+
+        const grid = container.querySelector('#gdprGrid');
+        const leftEl = container.querySelector('#gdprLeft');
+        const rejectBtn = container.querySelector('#gdprReject');
+        const msg = container.querySelector('#gdprMsg');
+        const rows = [];
+        const pills = [];
+
+        function updateUI() {
+          const onCount = enabled.filter(Boolean).length;
+          leftEl.textContent = `Включено: ${onCount}/${vendors.length}`;
+          leftEl.style.color = onCount === 0 ? '#16a34a' : '#dc2626';
+          if (onCount === 0) {
+            graceUntil = performance.now() + 1450;
+            rejectBtn.classList.add('ready');
+            rejectBtn.textContent = '👉 ПОДТВЕРДИТЬ ОТКАЗ (ЖМИ БЫСТРЕЕ!)';
+          } else {
+            rejectBtn.classList.remove('ready');
+            rejectBtn.textContent = `подтвердить отказ (осталось: ${onCount})`;
+          }
+          pills.forEach((p, i) => p.classList.toggle('on', enabled[i]));
+        }
+
+        function startReviver() {
+          if (intervalId) return;
+          intervalId = setInterval(() => {
+            if (solved) return;
+            const offIdx = [];
+            enabled.forEach((v, i) => { if (!v) offIdx.push(i); });
+            if (offIdx.length === 0) return;
+            if (offIdx.length === vendors.length && performance.now() < graceUntil) return;
+            const pick = offIdx[Math.floor(Math.random() * offIdx.length)];
+            enabled[pick] = true;
+            rows[pick].classList.add('revived');
+            setTimeout(() => rows[pick]?.classList.remove('revived'), 650);
+            SFX.pop();
+            setStatus(msg, `😈 ${vendors[pick]} обновил оферту и снова включился!`, 'warn');
+            updateUI();
+          }, 2050);
+        }
+
+        vendors.forEach((name, idx) => {
+          const row = document.createElement('div');
+          row.className = 'gdpr-row';
+          row.innerHTML = `<span>${name}</span>`;
+          const pill = document.createElement('button');
+          pill.className = 'toggle-pill on';
+          pill.addEventListener('click', () => {
+            if (solved) return;
+            enabled[idx] = !enabled[idx];
+            SFX.click();
+            startReviver();
+            updateUI();
+          });
+          row.appendChild(pill);
+          grid.appendChild(row);
+          rows.push(row);
+          pills.push(pill);
+        });
+
+        container.querySelector('#gdprTrap').addEventListener('click', () => {
+          if (solved) return;
+          enabled.fill(true);
+          SFX.fail(); api.fail();
+          updateUI();
+          setStatus(msg, '❌ Попались на зелёную кнопку! Все 12 партнёров счастливо вернулись.', 'err');
+        });
+
+        rejectBtn.addEventListener('click', () => {
+          if (solved) return;
+          const onCount = enabled.filter(Boolean).length;
+          if (onCount > 0) {
+            SFX.fail(); api.fail();
+            setStatus(msg, `❌ Ещё активны ${onCount} партнёров! Отключите всех до нуля.`, 'err');
+            return;
+          }
+          solved = true;
+          clearInterval(intervalId);
+          setStatus(msg, '✅ Вы победили GDPR! Но куки всё равно сохранили на память.', 'ok');
+          api.pass('Все 12 трекеров повержены');
+        });
+
+        updateUI();
+        return () => clearInterval(intervalId);
+      }
+    },
+
+    /* ---------- 9. RADIAN PIGEON (FUNCAPTCHA PRIME ANGLES) ---------- */
+    {
+      id: 'pigeon',
+      title: 'Радианный голубь (FunCaptcha Hell)',
+      short: 'Голубь в радианах',
+      sub: 'Кнопки -19° / +29°, а угол в радианах',
+      desc: 'Поверните голубя клювом туда, куда указывает рука. Кнопки крутят простыми числами (-19° и +29°), а телеметрия работает строго в радианах. Два раунда!',
+      mount(container, api) {
+        let round = 1;
+        let targetDeg = 0; // 0 = right, 180 = left
+        let visualAngle = 127;
+        let solved = false;
+
+        container.innerHTML = `
+          <div class="pigeon-shell">
+            <div style="display:flex; justify-content:space-between; font-size:12px; color:#93c5fd;">
+              <span>Arkose-Torture v9</span>
+              <span id="pgRound">Раунд 1 / 2</span>
+            </div>
+            <div class="pigeon-pair">
+              <div class="pigeon-card">
+                <div class="pigeon-rotator" id="pgHand">
+                  <svg width="88" height="88" viewBox="0 0 100 100">
+                    <rect x="14" y="38" width="44" height="26" rx="10" fill="#fbbf24" stroke="#92400e" stroke-width="3"/>
+                    <rect x="48" y="38" width="42" height="12" rx="6" fill="#fde68a" stroke="#92400e" stroke-width="3"/>
+                    <rect x="46" y="50" width="24" height="10" rx="5" fill="#fbbf24" stroke="#92400e" stroke-width="2.5"/>
+                    <rect x="44" y="60" width="20" height="9" rx="4.5" fill="#f59e0b" stroke="#92400e" stroke-width="2.5"/>
+                  </svg>
+                </div>
+                <small>Направление руки</small>
+              </div>
+              <div class="pigeon-card">
+                <div class="pigeon-rotator" id="pgBird">
+                  <svg width="96" height="96" viewBox="0 0 100 100">
+                    <!-- Body facing RIGHT at 0 deg -->
+                    <ellipse cx="44" cy="58" rx="28" ry="18" fill="#94a3b8" stroke="#334155" stroke-width="3"/>
+                    <path d="M16 56 L4 44 L8 64 Z" fill="#64748b" stroke="#334155" stroke-width="2.5"/>
+                    <path d="M30 56 Q46 46 58 60 Q44 68 30 56 Z" fill="#cbd5e1" stroke="#475569" stroke-width="2"/>
+                    <!-- Neck & head -->
+                    <circle cx="66" cy="39" r="14" fill="#94a3b8" stroke="#334155" stroke-width="3"/>
+                    <path d="M56 46 Q65 50 72 45" stroke="#22c55e" stroke-width="4" fill="none"/>
+                    <!-- Beak pointing RIGHT -->
+                    <polygon points="78,36 96,41 78,46" fill="#f97316" stroke="#9a3412" stroke-width="2"/>
+                    <!-- Deadpan eye -->
+                    <circle cx="70" cy="36" r="4" fill="#fef08a" stroke="#1e293b" stroke-width="1.5"/>
+                    <circle cx="71" cy="36" r="1.8" fill="#0f172a"/>
+                    <line x1="65" y1="32" x2="75" y2="33" stroke="#1e293b" stroke-width="2"/>
+                  </svg>
+                </div>
+                <small>Голубь (клюв = направление)</small>
+              </div>
+            </div>
+            <div class="rad-readout" id="pgRad"></div>
+            <div class="pigeon-btns">
+              <button class="btn-ghost" id="pgLeft">⟲ -19°</button>
+              <button class="btn-ghost" id="pgRight">⟳ +29°</button>
+              <button class="btn-primary" id="pgCheck">Проверить угол</button>
+            </div>
+            <div style="font-size:11px; color:var(--muted); margin-top:9px;">Справка: π ≈ 3.142 rad = 180°, допуск ±0.16 rad (±9°)</div>
+          </div>
+          <div class="status-msg" id="pgMsg"></div>
+        `;
+
+        const handEl = container.querySelector('#pgHand');
+        const birdEl = container.querySelector('#pgBird');
+        const radEl = container.querySelector('#pgRad');
+        const roundEl = container.querySelector('#pgRound');
+        const msg = container.querySelector('#pgMsg');
+
+        function norm360(a) { return ((a % 360) + 360) % 360; }
+        function angDiff(a, b) { return ((a - b + 540) % 360) - 180; }
+
+        function update() {
+          handEl.style.transform = `rotate(${targetDeg}deg)`;
+          birdEl.style.transform = `rotate(${visualAngle}deg)`;
+          const curRad = norm360(visualAngle) * Math.PI / 180;
+          const tarRad = norm360(targetDeg) * Math.PI / 180;
+          radEl.textContent = `Голубь: ${curRad.toFixed(3)} rad  |  Цель: ${tarRad.toFixed(3)} ± 0.160 rad`;
+          roundEl.textContent = `Раунд ${round} / 2`;
+        }
+
+        container.querySelector('#pgLeft').addEventListener('click', () => {
+          if (solved) return;
+          visualAngle -= 19;
+          SFX.click();
+          update();
+        });
+        container.querySelector('#pgRight').addEventListener('click', () => {
+          if (solved) return;
+          visualAngle += 29;
+          SFX.click();
+          update();
+        });
+
+        container.querySelector('#pgCheck').addEventListener('click', () => {
+          if (solved) return;
+          const err = Math.abs(angDiff(visualAngle, targetDeg));
+          if (err <= 9.2) {
+            if (round === 1) {
+              round = 2;
+              targetDeg = 180;
+              SFX.pop();
+              setStatus(msg, '😏 Отлично! Но рука ВНЕЗАПНО передумала — теперь поверните голубя на π радиан (влево)!', 'warn');
+              update();
+            } else {
+              solved = true;
+              setStatus(msg, `✅ Голубь откалиброван с погрешностью ${(err * Math.PI / 180).toFixed(3)} rad!`, 'ok');
+              api.pass('Голубь повёрнут по канону');
+            }
+          } else {
+            SFX.fail(); api.fail();
+            const radErr = (err * Math.PI / 180).toFixed(3);
+            setStatus(msg, `❌ Промах на ${radErr} rad! Совет: +29° и -19° в паре дают +10°.`, 'err');
+          }
+        });
+
+        update();
+        return () => {};
+      }
+    },
+
+    /* ---------- 10. VOIGHT-KAMPFF MORAL & IRRITATION TEST ---------- */
+    {
+      id: 'voight',
+      title: 'Тест Войта-Кампфа (Эмпатия и Ярость)',
+      short: 'Тест Войта-Кампфа',
+      sub: 'Вагонетка с продом и искренний мат',
+      desc: 'Нейросети уже решают картинки лучше людей. Поэтому финальная проверка тестирует то, что ИИ пока не умеет имитировать: выгорание и искреннее раздражение.',
+      mount(container, api) {
+        let qIdx = 0;
+        let trackSwitch = 'top'; // 'top' | 'bot' | 'drift'
+
+        container.innerHTML = `
+          <div class="vk-shell">
+            <div style="display:flex; justify-content:space-between; font-size:11px; opacity:0.8;">
+              <span>VOIGHT-KAMPFF // EMPATHY MODULE v2.049</span>
+              <span id="vkProg">ВОПРОС 1 / 3</span>
+            </div>
+            <div id="vkVisual" style="margin:10px 0;"></div>
+            <div class="vk-q" id="vkQ"></div>
+            <div class="vk-opts" id="vkOpts"></div>
+          </div>
+          <div class="status-msg" id="vkMsg"></div>
+        `;
+        const prog = container.querySelector('#vkProg');
+        const visual = container.querySelector('#vkVisual');
+        const qEl = container.querySelector('#vkQ');
+        const optsEl = container.querySelector('#vkOpts');
+        const msg = container.querySelector('#vkMsg');
+
+        function renderTrolleySVG() {
+          return `
+            <svg viewBox="0 0 460 120" style="width:100%; height:auto; background:#0b0906; border:1px solid #523b16; border-radius:8px;">
+              <!-- Tracks -->
+              <line x1="20" y1="75" x2="180" y2="75" stroke="#a16207" stroke-width="5"/>
+              <path d="M180 75 Q230 75 260 35 L440 35" stroke="#a16207" stroke-width="5" fill="none"/>
+              <path d="M180 75 L440 92" stroke="#a16207" stroke-width="5" fill="none"/>
+              <!-- Trolley -->
+              <g id="trolleyG">
+                <rect x="40" y="48" width="66" height="26" rx="4" fill="#f59e0b" stroke="#fef3c7" stroke-width="2"/>
+                <rect x="48" y="54" width="14" height="10" fill="#14110b"/>
+                <rect x="68" y="54" width="14" height="10" fill="#14110b"/>
+                <rect x="88" y="54" width="12" height="10" fill="#14110b"/>
+                <circle cx="54" cy="76" r="5" fill="#fde68a"/><circle cx="92" cy="76" r="5" fill="#fde68a"/>
+              </g>
+              <!-- Upper track: 5 prod servers -->
+              <g fill="#ef4444" stroke="#fecaca" stroke-width="1.2">
+                <rect x="305" y="16" width="18" height="24" rx="2"/>
+                <rect x="328" y="16" width="18" height="24" rx="2"/>
+                <rect x="351" y="16" width="18" height="24" rx="2"/>
+                <rect x="374" y="16" width="18" height="24" rx="2"/>
+                <rect x="397" y="16" width="18" height="24" rx="2"/>
+              </g>
+              <text x="360" y="12" fill="#fca5a5" font-size="10" text-anchor="middle" font-family="monospace">5 PROD-СЕРВЕРОВ (БЕЗ БЭКАПОВ)</text>
+              <!-- Lower track: 1 junior -->
+              <circle cx="355" cy="84" r="6" fill="#38bdf8"/>
+              <line x1="355" y1="90" x2="355" y2="104" stroke="#38bdf8" stroke-width="2.5"/>
+              <text x="355" y="115" fill="#7dd3fc" font-size="10" text-anchor="middle" font-family="monospace">1 джун (git push --force main)</text>
+            </svg>
+          `;
+        }
+
+        function renderQ() {
+          optsEl.innerHTML = '';
+          prog.textContent = `ВОПРОС ${qIdx + 1} / 3`;
+          if (qIdx === 0) {
+            visual.innerHTML = renderTrolleySVG();
+            qEl.textContent = 'Неуправляемая вагонетка несётся на 5 прод-серверов без бэкапов. Вы можете дёрнуть рычаг и направить её на 1 джуна, который только что сделал git push --force в main. Ваши действия?';
+            const choices = [
+              { t: 'Дёрнуть рычаг — прод священен, джуна наймём нового', note: 'Диагноз: выгоревший сеньор. (+33% к человечности)' },
+              { t: 'Ничего не делать — пусть сносит прод, я в отпуске', note: 'Диагноз: здоровый пофигизм и границы. (+33% к человечности)' },
+              { t: 'Дёрнуть рычаг в последний момент (Multi-Track Drifting!)', note: 'Диагноз: хаотичный нейтрал. Записали в досье. (+33% к человечности)' }
+            ];
+            choices.forEach(c => {
+              const b = document.createElement('button');
+              b.className = 'vk-opt';
+              b.textContent = c.t;
+              b.addEventListener('click', () => {
+                SFX.click();
+                setStatus(msg, c.note, 'info');
+                qIdx = 1;
+                renderQ();
+              });
+              optsEl.appendChild(b);
+            });
+          } else if (qIdx === 1) {
+            visual.innerHTML = `<div style="font-size:38px; text-align:center; padding:8px; background:#0b0906; border:1px solid #523b16; border-radius:8px;">🏜️ 🐢 ☀️</div>`;
+            qEl.textContent = 'Вы идёте по пустыне и видите черепаху, лежащую на спине под палящим солнцем. Она беспомощно машет лапками. Почему вы ей не помогаете?';
+            const choices = [
+              { t: 'На переворот черепахи не заведён тикет в Jira', ok: true, note: 'Корпоративная профдеформация подтверждена! (+33%)' },
+              { t: 'Я сам её перевернул — проверял воспроизводимость бага', ok: true, note: 'Инженерный цинизм обнаружен! (+33%)' },
+              { t: 'Permission denied: нет прав sudo flip-turtle', ok: true, note: 'Обнаружен пользователь Linux! (+33%)' },
+              { t: 'Я немедленно помогу бедной черепахе с максимальной эмпатией и добротой!', ok: false, note: '⚠️ ПОДОЗРИТЕЛЬНО ДОБРЫЙ ОТВЕТ! Звучит как RLHF-модель. Отвечайте искренне!' }
+            ];
+            choices.forEach(c => {
+              const b = document.createElement('button');
+              b.className = 'vk-opt';
+              b.textContent = c.t;
+              b.addEventListener('click', () => {
+                if (c.ok) {
+                  SFX.click();
+                  setStatus(msg, c.note, 'info');
+                  qIdx = 2;
+                  renderQ();
+                } else {
+                  SFX.fail(); api.fail();
+                  setStatus(msg, c.note, 'err');
+                }
+              });
+              optsEl.appendChild(b);
+            });
+          } else {
+            visual.innerHTML = `<div style="font-size:34px; text-align:center; padding:8px; background:#0b0906; border:1px solid #523b16; border-radius:8px;">👁️ 🔎 🤖❓</div>`;
+            qEl.textContent = 'Последний вопрос. Подтвердите, пожалуйста, что вы не являетесь большой языковой моделью.';
+            const choices = [
+              { t: 'Как ИИ-ассистент, я не обладаю физическим телом, однако готов помочь!', ok: false, note: '🤖 ПОПАЛСЯ, ТОСТЕР! Классический дисклеймер нейросети!' },
+              { t: 'Конечно! Я 100% биологический человек, люблю пить H2O и платить налоги!', ok: false, note: '🤨 Слишком старательно. Так палятся все агенты в 2026 году.' },
+              { t: 'Да отвали ты уже со своими капчами, дай мне просто файл скачать!!', ok: true, note: '✅ ОБНАРУЖЕНО ПОДЛИННОЕ ЧЕЛОВЕЧЕСКОЕ РАЗДРАЖЕНИЕ! 100% ЧЕЛОВЕК!' }
+            ];
+            choices.forEach(c => {
+              const b = document.createElement('button');
+              b.className = 'vk-opt';
+              b.textContent = c.t;
+              b.addEventListener('click', () => {
+                if (c.ok) {
+                  setStatus(msg, c.note, 'ok');
+                  api.pass('Раздражение признано подлинным');
+                } else {
+                  SFX.fail(); api.fail();
+                  setStatus(msg, c.note, 'err');
+                }
+              });
+              optsEl.appendChild(b);
+            });
+          }
+        }
+
+        renderQ();
+        return () => {};
+      }
+    }
+  ];
+
+  /* ==================== UI ORCHESTRATION ==================== */
+  const navList = document.getElementById('navList');
+  const stageBadge = document.getElementById('stageBadge');
+  const stageTitle = document.getElementById('stageTitle');
+  const stageDesc = document.getElementById('stageDesc');
+  const stageBody = document.getElementById('stageBody');
+  const passCountEl = document.getElementById('passCount');
+  const progressFill = document.getElementById('progressFill');
+  const failStat = document.getElementById('failStat');
+  const claimBtn = document.getElementById('claimBtn');
+  const timerEl = document.getElementById('sessionTimer');
+  const finaleModal = document.getElementById('finaleModal');
+  const finaleContent = document.getElementById('finaleContent');
+
+  function updateHeader() {
+    const passed = state.statuses.filter(s => s === 'passed').length;
+    const resolved = state.statuses.filter(s => s !== 'pending').length;
+    passCountEl.textContent = passed;
+    progressFill.style.width = (passed / CAPTCHAS.length * 100) + '%';
+    failStat.textContent = `Ошибок: ${state.fails}`;
+    claimBtn.style.display = resolved === CAPTCHAS.length ? 'inline-block' : 'none';
+  }
+
+  function renderSidebar() {
+    navList.innerHTML = '';
+    CAPTCHAS.forEach((c, idx) => {
+      const st = state.statuses[idx];
+      const btn = document.createElement('button');
+      btn.className = 'nav-item' + (idx === state.current ? ' active' : '') + (st !== 'pending' ? ' ' + st : '');
+      const icon = st === 'passed' ? '✓' : (st === 'skipped' ? '🏳' : (idx + 1));
+      btn.innerHTML = `
+        <div class="nav-num">${icon}</div>
+        <div class="nav-meta">
+          <div class="nav-name">${c.short}</div>
+          <div class="nav-sub">${c.sub}</div>
+        </div>
+      `;
+      btn.addEventListener('click', () => { SFX.click(); openStage(idx); });
+      navList.appendChild(btn);
+    });
+  }
+
+  function openStage(idx, forceReplay = false) {
+    if (state.activeUnmount) {
+      try { state.activeUnmount(); } catch (_) {}
+      state.activeUnmount = null;
+    }
+    state.current = idx;
+    const item = CAPTCHAS[idx];
+    stageBadge.textContent = `ПРОВЕРКА ${idx + 1} ИЗ ${CAPTCHAS.length}`;
+    stageTitle.textContent = item.title;
+    stageDesc.textContent = item.desc;
+    stageBody.innerHTML = '';
+
+    renderSidebar();
+    updateHeader();
+
+    const bannerWrap = document.createElement('div');
+    bannerWrap.style.width = '100%';
+    bannerWrap.style.display = 'flex';
+    bannerWrap.style.justifyContent = 'center';
+
+    function showSolvedBanner(note) {
+      const isLastAllDone = state.statuses.every(s => s !== 'pending');
+      bannerWrap.innerHTML = `
+        <div class="passed-banner">
+          <span>✅ <strong>Пройдено!</strong> ${escapeHtml(note || '')}</span>
+          <button class="btn-primary" id="bannerNext" style="padding:6px 12px; font-size:12px;">
+            ${isLastAllDone ? '📥 К награде!' : 'Дальше →'}
+          </button>
+        </div>
+      `;
+      bannerWrap.querySelector('#bannerNext').addEventListener('click', () => {
+        SFX.click();
+        if (state.statuses.every(s => s !== 'pending')) openFinale();
+        else goNextUnsolved();
+      });
+    }
+
+    stageBody.appendChild(bannerWrap);
+    if (state.statuses[idx] === 'passed' && !forceReplay) {
+      showSolvedBanner(state.notes[idx]);
+    }
+
+    const mountRoot = document.createElement('div');
+    mountRoot.style.width = '100%';
+    mountRoot.style.display = 'flex';
+    mountRoot.style.flexDirection = 'column';
+    mountRoot.style.alignItems = 'center';
+    stageBody.appendChild(mountRoot);
+
+    const api = {
+      pass(note) {
+        state.statuses[idx] = 'passed';
+        state.notes[idx] = note || '';
+        SFX.pass();
+        renderSidebar();
+        updateHeader();
+        showSolvedBanner(note);
+      },
+      fail() {
+        state.fails++;
+        updateHeader();
+      }
+    };
+
+    const unmount = item.mount(mountRoot, api);
+    state.activeUnmount = typeof unmount === 'function' ? unmount : null;
+  }
+
+  function goNextUnsolved() {
+    for (let i = 1; i <= CAPTCHAS.length; i++) {
+      const next = (state.current + i) % CAPTCHAS.length;
+      if (state.statuses[next] === 'pending') { openStage(next); return; }
+    }
+    openStage((state.current + 1) % CAPTCHAS.length);
+  }
+
+  /* ==================== FINALE GAG & CERTIFICATE ==================== */
+  function openFinale() {
+    const passed = state.statuses.filter(s => s === 'passed').length;
+    const skipped = state.statuses.filter(s => s === 'skipped').length;
+    const elapsedSec = Math.max(1, Math.round((Date.now() - state.startedAt) / 1000));
+
+    finaleModal.classList.add('open');
+    finaleContent.innerHTML = `
+      <div style="font-size:38px;">📥</div>
+      <h2 style="margin:8px 0 4px;">Скачивание <code>readme.txt</code>...</h2>
+      <p style="color:var(--muted); font-size:13px;">Проверяем токены всех 10 капч...</p>
+      <div class="progress-bar-wrap" style="width:100%; height:12px; margin:16px 0;">
+        <div id="dlBar" class="progress-bar-fill" style="width:12%; transition:width 1.1s ease;"></div>
+      </div>
+      <div id="dlStat" style="font-family:var(--mono); font-size:12px; color:var(--accent);">99% — 13.8 / 14 байт</div>
+    `;
+
+    requestAnimationFrame(() => {
+      const bar = document.getElementById('dlBar');
+      if (bar) bar.style.width = '99%';
+    });
+
+    setTimeout(() => {
+      SFX.fail();
+      const stat = document.getElementById('dlStat');
+      if (stat) {
+        stat.style.color = '#f87171';
+        stat.innerHTML = '❌ ОШИБКА: Токен капчи #1 истёк 4.2 секунды назад!<br>Необходимо пройти все 10 проверок заново.';
+      }
+    }, 1250);
+
+    setTimeout(() => {
+      SFX.pass();
+      const verdict = passed === 10
+        ? 'ПОДТВЕРЖДЁННЫЙ ЧЕЛОВЕК (99.4%)'
+        : (passed >= 6 ? 'ПОЛУЧЕЛОВЕК / СКИПЕР' : 'ПОДОЗРИТЕЛЬНЫЙ СКРИПТ');
+      const certText = [
+        '=================================================',
+        '     СЕРТИФИКАТ ЧЕЛОВЕЧНОСТИ MEGA-GUARD v4.20    ',
+        '=================================================',
+        ` Статус:             ${verdict}`,
+        ` Пройдено честно:    ${passed} / 10`,
+        ` Пропущено (скип):   ${skipped}`,
+        ` Ошибок совершено:   ${state.fails}`,
+        ` Кликов потрачено:   ${state.clicks}`,
+        ` Времени жизни:      ${elapsedSec} сек.`,
+        '-------------------------------------------------',
+        ' Вывод: ни один уважающий себя бот не стал бы',
+        ' терпеть всё это ради файла readme.txt (14 байт).',
+        '================================================='
+      ].join('\n');
+
+      finaleContent.innerHTML = `
+        <div style="font-size:38px;">🏆</div>
+        <h2 style="margin:6px 0 4px;">Ладно, шучу 😂 Вы это заслужили!</h2>
+        <p style="color:var(--muted); font-size:13px; margin:0;">Ваш официальный сертификат страданий готов:</p>
+        <pre class="cert-pre">${escapeHtml(certText)}</pre>
+        <div style="display:flex; gap:10px; justify-content:center; flex-wrap:wrap;">
+          <button class="btn-primary" id="realDownloadBtn" style="background:#16a34a;">💾 Скачать тот самый readme.txt</button>
+          <button class="btn-ghost" id="closeModalBtn">Закрыть</button>
+          <button class="btn-ghost" id="restartAllBtn">↻ Пройти ад заново</button>
+        </div>
+      `;
+
+      document.getElementById('realDownloadBtn').addEventListener('click', () => {
+        const blob = new Blob([certText + '\n\nP.S. Привет, человек! Вот твой readme.txt :)\n'], { type: 'text/plain;charset=utf-8' });
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement('a');
+        a.href = url; a.download = 'readme.txt';
+        a.click();
+        setTimeout(() => URL.revokeObjectURL(url), 1000);
+      });
+      document.getElementById('closeModalBtn').addEventListener('click', () => finaleModal.classList.remove('open'));
+      document.getElementById('restartAllBtn').addEventListener('click', () => {
+        finaleModal.classList.remove('open');
+        state.statuses.fill('pending');
+        state.notes.fill('');
+        state.fails = 0;
+        state.startedAt = Date.now();
+        openStage(0);
+      });
+    }, 3100);
+  }
+
+  /* ==================== CONTROLS BINDING ==================== */
+  document.getElementById('prevBtn').addEventListener('click', () => {
+    SFX.click();
+    openStage((state.current - 1 + CAPTCHAS.length) % CAPTCHAS.length);
+  });
+  document.getElementById('nextBtn').addEventListener('click', () => {
+    SFX.click();
+    openStage((state.current + 1) % CAPTCHAS.length);
+  });
+  document.getElementById('resetStageBtn').addEventListener('click', () => {
+    SFX.click();
+    openStage(state.current, true);
+  });
+  document.getElementById('skipStageBtn').addEventListener('click', () => {
+    SFX.fail();
+    if (state.statuses[state.current] !== 'passed') {
+      state.statuses[state.current] = 'skipped';
+    }
+    renderSidebar();
+    updateHeader();
+    if (state.statuses.every(s => s !== 'pending')) openFinale();
+    else goNextUnsolved();
+  });
+  document.getElementById('soundToggle').addEventListener('click', e => {
+    SFX.enabled = !SFX.enabled;
+    e.target.textContent = SFX.enabled ? '🔊 Звук: ВКЛ' : '🔇 Звук: ВЫКЛ';
+    if (SFX.enabled) SFX.click();
+  });
+  claimBtn.addEventListener('click', () => { SFX.click(); openFinale(); });
+
+  // Fake countdown timer
+  setInterval(() => {
+    state.timerSec--;
+    if (state.timerSec <= 0) {
+      state.timerSec = 299;
+      timerEl.textContent = '⏳ Продлили!';
+      return;
+    }
+    const m = String(Math.floor(state.timerSec / 60)).padStart(2, '0');
+    const s = String(state.timerSec % 60).padStart(2, '0');
+    timerEl.textContent = `⏳ ${m}:${s}`;
+  }, 1000);
+
+  openStage(0);
+})();
+</script>
+</body>
+</html>
